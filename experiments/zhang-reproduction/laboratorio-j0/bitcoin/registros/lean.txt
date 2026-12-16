@@ -1,0 +1,18 @@
+Lean 4.30.0-rc2
+Periodo.pot_ok  Quot.sound, propext
+Periodo.ordem  Quot.sound, propext
+Periodo.lucas  Classical.choice, Quot.sound, propext
+Periodo.certificado  Classical.choice, Quot.sound, propext
+Periodo.cadeia  Classical.choice, Quot.sound, propext
+Periodo.primos  Classical.choice, Quot.sound, propext
+Periodo.parametros  nenhum
+Periodo.classe_sete  Quot.sound, propext
+Periodo.sem_coincidencia  nenhum
+Periodo.retorno  Quot.sound, propext
+Periodo.sinal  Quot.sound, propext
+Periodo.decomposicao  nenhum
+Periodo.residuos  Quot.sound, propext
+Periodo.periodo  Classical.choice, Quot.sound, propext
+Periodo.periodo_x  Classical.choice, Quot.sound, propext
+Periodo.periodo_x3  Classical.choice, Quot.sound, propext
+Periodo.sem_rotacao  Classical.choice, Quot.sound, propext

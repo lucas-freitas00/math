@@ -19,7 +19,31 @@ $(OUT)/laboratorio: cpp/laboratorio.cpp cpp/curvas.hpp cpp/extensao.hpp | $(OUT)
 $(OUT)/precisao: cpp/precisao.cpp cpp/extensao.hpp | $(OUT)
 	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
 
-check: dados provas
+check: dados provas bitcoin
+
+.PHONY: bitcoin bitcoin-dados bitcoin-lean bitcoin-sanitizar
+bitcoin: bitcoin-dados bitcoin-lean
+
+$(OUT)/bitcoin: | $(OUT)
+	mkdir -p $@
+
+$(OUT)/bitcoin/ciclos: bitcoin/ciclos.cpp | $(OUT)/bitcoin
+	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
+
+bitcoin-dados: $(OUT)/bitcoin/ciclos
+	$< > $(OUT)/bitcoin/ciclos.csv
+	cmp bitcoin/registros/ciclos.csv $(OUT)/bitcoin/ciclos.csv
+	$(PY) bitcoin/conferir.py $(OUT)/bitcoin/ciclos.csv > $(OUT)/bitcoin/relatorio.txt
+	cmp bitcoin/registros/relatorio.txt $(OUT)/bitcoin/relatorio.txt
+
+bitcoin-lean: | $(OUT)/bitcoin
+	cd lean && $(PY) verificar.py --bitcoin > ../$(OUT)/bitcoin/lean.txt
+	cmp bitcoin/registros/lean.txt $(OUT)/bitcoin/lean.txt
+
+bitcoin-sanitizar: | $(OUT)/bitcoin
+	$(CXX) $(SAN) $(FLAGS) bitcoin/ciclos.cpp -o $(OUT)/bitcoin/san
+	$(OUT)/bitcoin/san > $(OUT)/bitcoin/san.csv
+	cmp bitcoin/registros/ciclos.csv $(OUT)/bitcoin/san.csv
 
 dados: all
 	$(OUT)/laboratorio --completo $(OUT)

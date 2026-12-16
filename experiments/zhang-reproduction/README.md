@@ -2,6 +2,8 @@
 
 **16 de dezembro de 2026** · [Análise detalhada](analise.md) · [Registros](registros/) · [Revisão de base](https://github.com/kzoacn/math/commit/2497f9b3a12b89fcedf0568245486fd770fc0ed3)
 
+**[Aplicação à matemática da secp256k1](laboratorio-j0/bitcoin/README.md)** · Períodos do Frobenius conjugado, efeito de identificar os sinais de $y$ e seleção de exemplos pequenos para a próxima etapa.
+
 **[Laboratório de curvas pequenas com j = 0](laboratorio-j0/README.md)** · Uma bateria independente compara os conjugados de Frobenius em 135 curvas e suas torções. Inclui [critério de coincidência](laboratorio-j0/criterio.md), [dados](laboratorio-j0/curvas.csv) e comandos próprios para executar somente os testes novos.
 
 A identidade dos pesos coincidiu com a soma geométrica de pontos para todos os alvos das duas curvas pequenas. Em uma delas, 48 pontos tinham a mesma ordem da base e pertenciam a outros subgrupos. O teste identificou os 48 corretamente.
