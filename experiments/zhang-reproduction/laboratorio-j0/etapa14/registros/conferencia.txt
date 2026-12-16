@@ -1,0 +1,5 @@
+149360456 tuplas em 320 caixas
+136586168 tuplas com H >= 6, zero violações de B
+32 igualdades na cota com dois termos
+86870 pares por modo de leitura, quatro modos
+4 perfis, 10 escalas simbólicas e 3980 testemunhas racionais

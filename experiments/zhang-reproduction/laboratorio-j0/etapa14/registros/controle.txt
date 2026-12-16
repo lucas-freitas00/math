@@ -1,0 +1,10 @@
+s,t,referencia,original,divisao,sinal,ambos
+1,1,4,2,4,2,4
+1,-1,3,5,3,5,3
+-1,1,8,5,3,6,8
+-1,-1,7,2,4,9,7
+320 casos, divergências por expressão
+original 276
+divisao 148
+sinal 256
+ambos 0

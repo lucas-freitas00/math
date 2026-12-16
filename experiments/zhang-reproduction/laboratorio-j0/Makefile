@@ -501,3 +501,48 @@ etapa13-medir: etapa13-dados
 	OMP_NUM_THREADS=1 taskset -c $(CPU_A) $(PAINEL13) --medir > $(MED13)/tempo-$(CPU_A).csv
 	OMP_NUM_THREADS=1 taskset -c $(CPU_B) $(PAINEL13) --medir > $(MED13)/tempo-$(CPU_B).csv
 	$(PY) $(SRC13)/conferir.py $(OUT13) $(MED13) $(CPU_A) $(CPU_B) > $(MED13)/tempos.csv
+
+# Etapa 14. A comparação dos perfis e das varreduras usa somente dados sintéticos.
+SRC14 = etapa14
+OUT14 = $(OUT)/etapa14
+REG14 = $(SRC14)/registros
+PAINEL14 = $(OUT14)/auditoria
+.PHONY: etapa14 etapa14-lean etapa14-dados etapa14-sanitizar
+
+etapa14: etapa14-lean etapa14-dados
+
+$(OUT14): | $(OUT)
+	mkdir -p $@
+
+$(PAINEL14): $(SRC14)/auditoria.cpp | $(OUT14)
+	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
+
+etapa14-lean: | $(OUT14)
+	(cd lean && for f in Fita Taxa; do lean -j2 -DwarningAsError=true ../$(SRC14)/$$f.lean || exit 1; done) > $(OUT14)/lean.txt
+	cmp $(REG14)/lean.txt $(OUT14)/lean.txt
+
+etapa14-dados: $(PAINEL14)
+	$< caixas > $(OUT14)/caixas.csv
+	$< localidade > $(OUT14)/localidade.csv
+	$(PY) $(SRC14)/conferir.py $(OUT14) > $(OUT14)/conferencia.txt
+	for f in caixas.csv localidade.csv resumo.csv perfis.csv fatores.csv conferencia.txt; do cmp $(REG14)/$$f $(OUT14)/$$f || exit 1; done
+
+etapa14-sanitizar: etapa14-dados
+	$(CXX) $(SAN) -fno-pie -no-pie $(FLAGS) $(SRC14)/auditoria.cpp -o $(OUT14)/auditoria-san
+	ASAN_OPTIONS=detect_leaks=0 $(OUT14)/auditoria-san caixas > $(OUT14)/san-caixas.csv
+	ASAN_OPTIONS=detect_leaks=0 $(OUT14)/auditoria-san localidade > $(OUT14)/san-localidade.csv
+	cmp $(OUT14)/caixas.csv $(OUT14)/san-caixas.csv
+	cmp $(OUT14)/localidade.csv $(OUT14)/san-localidade.csv
+
+VERIFICADOR14 ?= $(OUT14)/fontes-v2
+.PHONY: etapa14-controle etapa14-v2
+etapa14: etapa14-controle
+
+etapa14-controle: | $(OUT14)
+	$(PY) $(SRC14)/controle_v2.py > $(OUT14)/controle.txt
+	cmp $(REG14)/controle.txt $(OUT14)/controle.txt
+
+# Opcional. Os dois arquivos da v2 são lidos somente depois de validar os hashes.
+etapa14-v2: etapa14-controle
+	$(PY) $(SRC14)/controle_v2.py "$(VERIFICADOR14)" > $(OUT14)/v2.txt
+	cmp $(REG14)/v2.txt $(OUT14)/v2.txt

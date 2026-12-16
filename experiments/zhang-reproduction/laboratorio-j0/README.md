@@ -1,5 +1,7 @@
 # Laboratório de curvas pequenas com j = 0
 
+**[Etapa 14 sobre as constantes de tempo](etapa14/README.md)** · O valor $\sqrt{6}$ depende das hipóteses da variante CM. Uma cota auxiliar da simulação em fita cai de $H^5$ para $H^4+H^3$ sem alterar a constante principal. Um controle separado isolou dois erros em uma rotina experimental do verificador v2.
+
 **[Etapa 13 sobre o custo global](etapa13/README.md)** · A projeção preserva a cota publicada de $L_q[1/2,\sqrt{12}]$. No maior lote cronometrado, com amostras geradas por Horner, a projeção economizou de 12,8% a 14,3% do tempo total do ensaio sintético. O limite de um terço para a economia de produtos tem uma hipótese sobre o número de nós, verificada em Lean.
 
 **[Etapa 12 sobre projeção escalar e igualdade polinomial](etapa12/README.md)** · As 13 saídas do artigo 10 foram reproduzidas. Construímos quatro casos em que três controles ocultam um erro nos coeficientes. Para o produto da etapa 6, um fator de grau até seis permite uma verificação exata com sete condições.

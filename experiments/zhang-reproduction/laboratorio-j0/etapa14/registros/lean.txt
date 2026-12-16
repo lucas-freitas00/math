@@ -1,0 +1,13 @@
+'Fita.separar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fita.margem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fita.cota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fita.comparar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fita.familia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fita.cinco' depends on axioms: [propext]
+'Fita.testemunha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Taxa.minimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Taxa.unico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Taxa.atinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Taxa.escala_antiga' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Taxa.expoente_antigo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Taxa.mesma_saida' does not depend on any axioms
