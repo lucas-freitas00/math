@@ -19,7 +19,7 @@ $(OUT)/laboratorio: cpp/laboratorio.cpp cpp/curvas.hpp cpp/extensao.hpp | $(OUT)
 $(OUT)/precisao: cpp/precisao.cpp cpp/extensao.hpp | $(OUT)
 	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
 
-check: dados provas bitcoin duplo
+check: dados provas bitcoin duplo etapa5
 
 SRC_D = bitcoin/duplo
 OUT_D = $(OUT)/duplo
@@ -112,3 +112,39 @@ sanitizar: | $(OUT)
 	cmp registros/sexticas.csv $(OUT)/san/sexticas.csv
 	$(OUT)/precisao_san > $(OUT)/san/precisao.txt
 	cmp registros/precisao.txt $(OUT)/san/precisao.txt
+
+# Quinta rodada. As leituras do arquivo de orientação usam apenas os CSV versionados.
+SRC5 = etapa5
+OUT5 = $(OUT)/etapa5
+PROG5 = isogenias varredura
+.PHONY: etapa5 etapa5-dados etapa5-lean etapa5-sanitizar etapa5-origem
+etapa5: etapa5-dados etapa5-lean
+
+$(OUT5): | $(OUT)
+	mkdir -p $@
+
+$(OUT5)/%: $(SRC5)/%.cpp | $(OUT5)
+	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
+
+etapa5-dados: $(addprefix $(OUT5)/,$(PROG5))
+	$(OUT5)/isogenias > $(OUT5)/isogenias.csv
+	$(OUT5)/varredura > $(OUT5)/varredura.csv
+	$(PY) $(SRC5)/criterios.py $(OUT5)/isogenias.csv $(OUT5)/varredura.csv > $(OUT5)/criterios.txt
+	$(PY) $(SRC5)/series.py > $(OUT5)/series.txt
+	set -e; for f in isogenias.csv varredura.csv criterios.txt series.txt; do cmp $(SRC5)/registros/$$f $(OUT5)/$$f; done
+
+etapa5-lean: | $(OUT5)
+	(set -e; cd lean; for f in Transporte Residuos Tarifa; do lean -j2 -DwarningAsError=true ../$(SRC5)/$$f.lean; done) > $(OUT5)/lean.txt
+	cmp $(SRC5)/registros/lean.txt $(OUT5)/lean.txt
+
+etapa5-sanitizar: | $(OUT5)
+	set -e; for f in $(PROG5); do \
+	    $(CXX) $(SAN) $(FLAGS) $(SRC5)/$$f.cpp -o $(OUT5)/$$f-san; \
+	    $(OUT5)/$$f-san > $(OUT5)/$$f-san.csv; \
+	    cmp $(SRC5)/registros/$$f.csv $(OUT5)/$$f-san.csv; \
+	done
+
+etapa5-origem: | $(OUT5)
+	test -n "$(NAKAMURA)"
+	$(PY) $(SRC5)/reproduzir.py "$(NAKAMURA)" > $(OUT5)/origem.txt
+	cmp $(SRC5)/registros/origem.txt $(OUT5)/origem.txt

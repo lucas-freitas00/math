@@ -2,6 +2,8 @@
 
 **16 de dezembro de 2026** · [Análise detalhada](analise.md) · [Registros](registros/) · [Revisão de base](https://github.com/kzoacn/math/commit/2497f9b3a12b89fcedf0568245486fd770fc0ed3)
 
+**[Quinta rodada com isogenias, séries e Lean](laboratorio-j0/etapa5/README.md)** · A orientação prevê um ou quatro núcleos de grau 3. A correção do verificador de Nakamura eliminou as 144 divergências do lote publicado.
+
 **[Duplicação e rotação na secp256k1](laboratorio-j0/bitcoin/duplo/README.md)** · Acompanhamento dos ciclos de duas operações, critério módulo 9 e três modelos sintéticos para testar novas hipóteses.
 
 **[Aplicação à matemática da secp256k1](laboratorio-j0/bitcoin/README.md)** · Períodos do Frobenius conjugado, efeito de identificar os sinais de $y$ e seleção de exemplos pequenos para a próxima etapa.

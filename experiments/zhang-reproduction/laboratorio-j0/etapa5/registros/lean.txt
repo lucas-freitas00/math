@@ -1,0 +1,18 @@
+'Transporte.injecao_inversa' does not depend on any axioms
+'Transporte.injecao_dual' does not depend on any axioms
+'Transporte.transporte_iterado' does not depend on any axioms
+'Transporte.alvo_iff' does not depend on any axioms
+'Transporte.retorno_iff' does not depend on any axioms
+'Transporte.oposto_iff' does not depend on any axioms
+'Transporte.periodo_iff' does not depend on any axioms
+'Transporte.criterio_nucleo' does not depend on any axioms
+'Transporte.unicidade' does not depend on any axioms
+'Transporte.cubo' does not depend on any axioms
+'Transporte.descida' does not depend on any axioms
+'Residuos.soma_nove' depends on axioms: [propext]
+'Residuos.ciclotomico' depends on axioms: [propext]
+'Residuos.orientacao' depends on axioms: [propext]
+'Residuos.nulo_iff' depends on axioms: [propext]
+'Tarifa.pisoPorFrequencia' depends on axioms: [propext, Quot.sound]
+'Tarifa.pisoQuandoAtiva' depends on axioms: [propext, Quot.sound]
+'Tarifa.semFrequencias' does not depend on any axioms

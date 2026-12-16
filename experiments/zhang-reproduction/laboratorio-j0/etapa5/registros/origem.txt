@@ -1,0 +1,6 @@
+Seis arquivos conferidos. Versão publicada
+  comparações = 504, falhas (101, 257, 103) = [48, 48, 48], veredito = FAIL
+  SHA-256 da saída original desta execução = 49b572a4a8dc46f3a7b6941ee3fbea4c5eaa758cbaf5a2272533345a6c038ddb
+Uma única linha alterada na cópia temporária, famdet.py L35
+  comparações = 504, falhas (101, 257, 103) = [0, 0, 0], veredito = PASS
+  SHA-256 da saída original desta execução = a4d44e09140464d7acef8e921ed757b20bf71703e802707bde58854804621e20

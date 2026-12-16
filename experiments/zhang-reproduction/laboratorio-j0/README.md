@@ -1,5 +1,7 @@
 # Laboratório de curvas pequenas com j = 0
 
+**[Quinta rodada com isogenias, séries e Lean](etapa5/README.md)** · A orientação prevê um ou quatro núcleos de grau 3. A correção do verificador de Nakamura eliminou as 144 divergências do lote publicado.
+
 **[Quarta rodada com duplicação e orientação](bitcoin/duplo/README.md)** · Como distinguir duas rotações de ordem 3 pela soma de parâmetros módulo 9. Três curvas pequenas reproduzem os períodos e a orientação da secp256k1.
 
 **[Terceira rodada com foco na secp256k1 do Bitcoin](bitcoin/README.md)** · Período exato com os parâmetros públicos em Lean e seis modelos pequenos que reproduzem os ciclos em pontos, $x$ e $x^3$.

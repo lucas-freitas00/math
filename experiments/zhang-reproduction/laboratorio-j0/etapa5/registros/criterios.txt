@@ -1,0 +1,16 @@
+Campos = 58, curvas = 74, mapas = 155, pares ordenados = 44372483
+Ações medidas em curvas pequenas = [(-1, 27), (0, 18), (1, 29)]
+a=0  afins = 32628, todos iguais
+a!=0 afins = 35514, iguais = 144, diferentes = 35370
+Triplas a!=0 = 11838, com uma igualdade = 144, sem = 11694
+C por mapa a!=0, histograma medido e previsto = [(0, 27), (2, 39), (4, 12), (6, 3)]
+Varredura independente, valores de t = 2320280572
+Ações no arquivo de 1.900 curvas = [(-1, 614), (0, 587), (1, 699)]
+Previsão de C por curva com quatro núcleos, sem enumerar imagens = [(0, 213), (2, 241), (4, 110), (6, 36), (8, 13), (10, 1)]
+p,n,acao,nucleos,C_por_mapa_extra
+33424351,33412801,1,1,NA
+248310679,248280001,1,1,NA
+307149487,307128769,-1,4,2
+561370399,561354817,1,1,NA
+588521383,588520897,-1,4,0
+971116423,971102401,-1,4,6

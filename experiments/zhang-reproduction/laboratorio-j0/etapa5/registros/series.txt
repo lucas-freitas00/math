@@ -1,0 +1,11 @@
+controle nodal p=101 u=(3,9) | cancelado=14 | divisao=theta=0
+D p=101 S=0 fixo=27 familia=34 S=1 truncado=40 exato=24
+p=101 (+++) v=(2, -1, 0) | cancelado=(20, 28, 94, 27, 71, 13, 22, 11, 97) | divisao=theta=(82, 53, 46, 7, 93, 74, 44, 31, 83)
+p=101 K=8 series=168 coeficientes=1512 falhas[original,sinal,divisao+sinal,divisao]=[48, 48, 16, 0] coef_divergentes_original=426
+D p=257 S=0 fixo=35 familia=30 S=1 truncado=102 exato=225
+p=257 K=8 series=168 coeficientes=1512 falhas[original,sinal,divisao+sinal,divisao]=[48, 48, 16, 0] coef_divergentes_original=426
+D p=103 S=0 fixo=75 familia=40 S=1 truncado=9 exato=95
+p=103 K=10 series=168 coeficientes=1848 falhas[original,sinal,divisao+sinal,divisao]=[48, 48, 16, 0] coef_divergentes_original=528
+total series=504 coeficientes=4872 coef_divergentes_original=1380
+externo j=0 p=43 b=2 K=7 indices=122 series=976 coeficientes=7808 constantes_nulas=16 falhas[cancelamento,divisao]=[720, 0]
+externo j=0 p=1303 b=7 K=10 indices=122 series=976 coeficientes=10736 constantes_nulas=16 falhas[cancelamento,divisao]=[720, 0]
