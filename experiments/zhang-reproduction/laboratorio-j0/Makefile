@@ -19,7 +19,7 @@ $(OUT)/laboratorio: cpp/laboratorio.cpp cpp/curvas.hpp cpp/extensao.hpp | $(OUT)
 $(OUT)/precisao: cpp/precisao.cpp cpp/extensao.hpp | $(OUT)
 	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
 
-check: dados provas bitcoin duplo etapa5 etapa6 etapa7
+check: dados provas bitcoin duplo etapa5 etapa6 etapa7 etapa8
 
 SRC_D = bitcoin/duplo
 OUT_D = $(OUT)/duplo
@@ -218,3 +218,64 @@ etapa7-sanitizar: | $(OUT7)
 	done
 	cmp $(SRC7)/registros/censo.csv $(OUT7)/censo-san.txt
 	cmp $(SRC7)/registros/ordens.txt $(OUT7)/ordens-san.txt
+
+# Oitava rodada. A reprodução compara dados exatos e reprocessa tempos publicados.
+SRC8 = etapa8
+OUT8 = $(OUT)/etapa8
+REG8 = $(SRC8)/registros
+CSV8 = curvas operacoes limiares frequencia escalas resumo replica/resumo comparacao
+TXT8 = auditoria bip340 lider modelo
+.PHONY: etapa8 etapa8-dados etapa8-lean etapa8-medir etapa8-sanitizar
+etapa8: etapa8-dados etapa8-lean
+
+$(OUT8): | $(OUT)
+	mkdir -p $@
+
+$(OUT8)/%: $(SRC8)/%.cpp | $(OUT8)
+	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
+
+$(OUT8)/curvas.csv: $(SRC8)/curvas.py | $(OUT8)
+	$(PY) $< > $@.tmp && mv $@.tmp $@
+
+etapa8-dados: $(OUT8)/ensaio $(OUT8)/frequencia $(OUT8)/curvas.csv
+	$(OUT8)/ensaio $(OUT8)/curvas.csv > $(OUT8)/operacoes.csv
+	$(OUT8)/ensaio $(OUT8)/curvas.csv --limiares > $(OUT8)/limiares.csv
+	$(OUT8)/frequencia $(OUT8)/curvas.csv > $(OUT8)/frequencia.csv
+	$(PY) $(SRC8)/escalas.py > $(OUT8)/escalas.csv
+	$(PY) $(SRC8)/auditoria.py > $(OUT8)/auditoria.txt
+	$(PY) $(SRC8)/bip340.py > $(OUT8)/bip340.txt
+	$(PY) $(SRC8)/lider.py $(OUT8)/curvas.csv > $(OUT8)/lider.txt
+	$(PY) $(SRC8)/modelo.py $(OUT8) > $(OUT8)/modelo.txt
+	$(PY) $(SRC8)/resumir.py $(OUT8) $(REG8) > $(OUT8)/resumo.csv
+	mkdir -p $(OUT8)/replica
+	$(PY) $(SRC8)/resumir.py $(OUT8) $(REG8)/replica > $(OUT8)/replica/resumo.csv
+	$(PY) $(SRC8)/comparar.py $(OUT8) > $(OUT8)/comparacao.csv
+	$(PY) $(SRC8)/graficos.py $(OUT8) $(OUT8)/graficos
+	set -e; for f in $(addsuffix .csv,$(CSV8)) $(addsuffix .txt,$(TXT8)) graficos/ganhos.svg graficos/limiar.svg; do \
+	    case "$$f" in graficos/*) original=$(SRC8);; *) original=$(REG8);; esac; \
+	    cmp $$original/$$f $(OUT8)/$$f; \
+	done
+
+etapa8-lean: | $(OUT8)
+	(set -e; cd lean; for f in Custo Limiar; do lean -j2 -DwarningAsError=true ../$(SRC8)/$$f.lean; done) > $(OUT8)/lean.txt
+	cmp $(REG8)/lean.txt $(OUT8)/lean.txt
+
+# Ensaios novos ficam separados da série de referência. Permitir a execução sequencial.
+etapa8-medir: $(OUT8)/ensaio $(OUT8)/curvas.csv
+	cmp $(REG8)/curvas.csv $(OUT8)/curvas.csv
+	mkdir -p $(OUT8)/medicoes
+	set -e; for t in 1 9; do \
+	    OMP_NUM_THREADS=$$t $(OUT8)/ensaio $(OUT8)/curvas.csv 7 \
+	        > $(OUT8)/medicoes/tempos$$t.csv 2> $(OUT8)/medicoes/rss$$t.txt; \
+	done
+	$(PY) $(SRC8)/resumir.py $(REG8) $(OUT8)/medicoes > $(OUT8)/medicoes/resumo.csv
+
+etapa8-sanitizar: $(OUT8)/curvas.csv
+	set -e; for f in frequencia ensaio; do \
+	    $(CXX) $(SAN) $(FLAGS) $(SRC8)/$$f.cpp -o $(OUT8)/$$f-san; \
+	    $(OUT8)/$$f-san $(OUT8)/curvas.csv > $(OUT8)/$$f-san.csv; \
+	done
+	$(OUT8)/ensaio-san $(OUT8)/curvas.csv --limiares > $(OUT8)/limiares-san.csv
+	cmp $(REG8)/frequencia.csv $(OUT8)/frequencia-san.csv
+	cmp $(REG8)/operacoes.csv $(OUT8)/ensaio-san.csv
+	cmp $(REG8)/limiares.csv $(OUT8)/limiares-san.csv

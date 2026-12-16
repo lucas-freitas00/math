@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="550" viewBox="0 0 1080 550" role="img" aria-label="Com r = 32, a vantagem termina no grau 304">
+<title>Com r = 32, a vantagem termina no grau 304</title>
+<desc>Milhões de produtos por trio no modelo de contagem. A referência δ conserva o grau 320.</desc>
+<rect width="1080" height="550" fill="#fcfdff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="46.00" y="51.00" font-size="28" fill="#142f44" text-anchor="start" font-weight="700">Com r = 32, a vantagem termina no grau 304</text>
+<text x="47.00" y="84.00" font-size="17" fill="#506677" text-anchor="start" font-weight="400">Milhões de produtos por trio no modelo de contagem. A referência δ conserva o grau 320.</text>
+<rect x="105.0" y="115" width="582.0" height="337" fill="#e8f5f1"/>
+<text x="396.00" y="434.00" font-size="16" fill="#007865" text-anchor="middle" font-weight="700">Menos produtos</text>
+<rect x="687.0" y="115" width="186.0" height="337" fill="#fff0e7"/>
+<text x="780.00" y="434.00" font-size="16" fill="#b2451d" text-anchor="middle" font-weight="700">Mais produtos</text>
+<polyline points="105.00,452.00 873.00,452.00" fill="none" stroke="#dbe4eb" stroke-width="1" stroke-linejoin="round"/>
+<text x="87.00" y="457.00" font-size="16" fill="#506677" text-anchor="end" font-weight="400">2,5</text>
+<polyline points="105.00,373.50 873.00,373.50" fill="none" stroke="#dbe4eb" stroke-width="1" stroke-linejoin="round"/>
+<text x="87.00" y="378.50" font-size="16" fill="#506677" text-anchor="end" font-weight="400">3,0</text>
+<polyline points="105.00,295.00 873.00,295.00" fill="none" stroke="#dbe4eb" stroke-width="1" stroke-linejoin="round"/>
+<text x="87.00" y="300.00" font-size="16" fill="#506677" text-anchor="end" font-weight="400">3,5</text>
+<polyline points="105.00,216.50 873.00,216.50" fill="none" stroke="#dbe4eb" stroke-width="1" stroke-linejoin="round"/>
+<text x="87.00" y="221.50" font-size="16" fill="#506677" text-anchor="end" font-weight="400">4,0</text>
+<polyline points="105.00,138.00 873.00,138.00" fill="none" stroke="#dbe4eb" stroke-width="1" stroke-linejoin="round"/>
+<text x="87.00" y="143.00" font-size="16" fill="#506677" text-anchor="end" font-weight="400">4,5</text>
+<polyline points="687.00,115.00 687.00,452.00" fill="none" stroke="#506677" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<polyline points="105.00,216.03 873.00,216.03" fill="none" stroke="#3457b0" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="887.00" y="221.03" font-size="16" fill="#3457b0" text-anchor="start" font-weight="700">δ  ·  4,00 mi</text>
+<text x="887.00" y="154.92" font-size="16" fill="#b2451d" text-anchor="start" font-weight="700">P₂  ·  4,42 mi</text>
+<text x="118.00" y="352.14" font-size="16" fill="#007865" text-anchor="start" font-weight="700">P₂  ·  2,84 mi</text>
+<polyline points="105.00,398.14 117.00,394.68 129.00,391.21 141.00,387.72 153.00,384.22 165.00,380.71 177.00,377.19 189.00,373.65 201.00,370.10 213.00,366.53 225.00,362.96 237.00,359.36 249.00,355.76 261.00,352.14 273.00,348.51 285.00,344.86 297.00,341.21 309.00,337.53 321.00,333.85 333.00,330.15 345.00,326.44 357.00,322.71 369.00,318.98 381.00,315.22 393.00,311.46 405.00,307.68 417.00,303.89 429.00,300.08 441.00,296.27 453.00,292.43 465.00,288.59 477.00,284.73 489.00,280.86 501.00,276.97 513.00,273.08 525.00,269.16 537.00,265.24 549.00,261.30 561.00,257.35 573.00,253.38 585.00,249.40 597.00,245.41 609.00,241.41 621.00,237.39 633.00,233.36 645.00,229.31 657.00,225.25 669.00,221.18 681.00,217.10" fill="none" stroke="#007865" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="105.00" cy="398.14" r="5.8" fill="#007865" stroke="#fcfdff" stroke-width="2"/>
+<circle cx="681.00" cy="217.10" r="5.8" fill="#007865" stroke="#fcfdff" stroke-width="2"/>
+<polyline points="693.00,213.00 705.00,208.89 717.00,204.76 729.00,200.62 741.00,196.47 753.00,192.30 765.00,188.13 777.00,183.93 789.00,179.73 801.00,175.51 813.00,171.28 825.00,167.03 837.00,162.77 849.00,158.50 861.00,154.22 873.00,149.92" fill="none" stroke="#b2451d" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="693.00" cy="213.00" r="5.8" fill="#b2451d" stroke="#fcfdff" stroke-width="2"/>
+<circle cx="873.00" cy="149.92" r="5.8" fill="#b2451d" stroke="#fcfdff" stroke-width="2"/>
+<text x="105.00" y="476.00" font-size="15" fill="#142f44" text-anchor="middle" font-weight="400">256</text>
+<text x="201.00" y="476.00" font-size="15" fill="#142f44" text-anchor="middle" font-weight="400">264</text>
+<text x="297.00" y="476.00" font-size="15" fill="#142f44" text-anchor="middle" font-weight="400">272</text>
+<text x="393.00" y="476.00" font-size="15" fill="#142f44" text-anchor="middle" font-weight="400">280</text>
+<text x="489.00" y="476.00" font-size="15" fill="#142f44" text-anchor="middle" font-weight="400">288</text>
+<text x="585.00" y="476.00" font-size="15" fill="#142f44" text-anchor="middle" font-weight="400">296</text>
+<text x="681.00" y="476.00" font-size="15" fill="#142f44" text-anchor="middle" font-weight="700">304</text>
+<text x="777.00" y="476.00" font-size="15" fill="#142f44" text-anchor="middle" font-weight="400">312</text>
+<text x="873.00" y="476.00" font-size="15" fill="#142f44" text-anchor="middle" font-weight="400">320</text>
+<text x="489.00" y="504.00" font-size="15" fill="#506677" text-anchor="middle" font-weight="400">Maior grau K calculado pela fórmula reduzida</text>
+<text x="46.00" y="533.00" font-size="15" fill="#506677" text-anchor="start" font-weight="400">Mediana das médias por largura. O C++ conferiu os cortes 304 e 305 em todos os 224 trios.</text>
+</g>
+</svg>

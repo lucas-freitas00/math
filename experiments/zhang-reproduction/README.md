@@ -2,6 +2,8 @@
 
 **16 de dezembro de 2026** · [Análise detalhada](analise.md) · [Registros](registros/) · [Revisão de base](https://github.com/kzoacn/math/commit/2497f9b3a12b89fcedf0568245486fd770fc0ed3)
 
+**[Oitava rodada com tempo, memória e limiares do cancelamento](laboratorio-j0/etapa8/README.md)** · Para $r=32$, a fórmula reduzida economiza produtos até o grau 304. A troca de sinal entre 304 e 305 foi conferida em 224 trios. A etapa também separa as exceções de projeção e verifica os 19 vetores do BIP 340.
+
 **[Sétima rodada sobre cancelamento e complexidade](laboratorio-j0/etapa7/README.md)** · O limite exato para $U^rW^k$ é $k\le 2r$. Uma cota de grau menor preserva a escala quadrática nas famílias formais. O limite de tempo publicado permanece o mesmo.
 
 **[Sexta rodada com interpolação, Frobenius e revisão do preprint](laboratorio-j0/etapa6/README.md)** · Um produto da seção 5 admite grau 6. A cota de 16 pontos é atingida em três dos 245.884 campos do censo e em um exemplo separado com $b=7$.
