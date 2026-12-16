@@ -1,0 +1,18 @@
+Lean 4.30.0-rc2
+Duplo.parametros  nenhum
+Duplo.primosM  Classical.choice, Quot.sound, propext
+Duplo.decomposicao  nenhum
+Duplo.retorno  Quot.sound, propext
+Duplo.residuos  Quot.sound, propext
+Duplo.periodo  Classical.choice, Quot.sound, propext
+Duplo.periodo_x  Classical.choice, Quot.sound, propext
+Duplo.sem_negacao  Classical.choice, Quot.sound, propext
+Duplo.periodo_x3  Classical.choice, Quot.sound, propext
+Duplo.raiz_cubica  Classical.choice, Quot.sound, propext
+Duplo.periodo_sobre_ciclos  Classical.choice, Quot.sound, propext
+Composicao.parametros_compostos  nenhum
+Composicao.periodo_mais  Classical.choice, Quot.sound, propext
+Composicao.periodo_menos  Classical.choice, Quot.sound, propext
+Composicao.projecoes  propext
+Composicao.soma_nove  Classical.choice, Quot.sound, propext
+Composicao.orientacao  Quot.sound, propext

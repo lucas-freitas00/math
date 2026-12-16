@@ -1,5 +1,7 @@
 # Laboratório de curvas pequenas com j = 0
 
+**[Quarta rodada com duplicação e orientação](bitcoin/duplo/README.md)** · Como distinguir duas rotações de ordem 3 pela soma de parâmetros módulo 9. Três curvas pequenas reproduzem os períodos e a orientação da secp256k1.
+
 **[Terceira rodada com foco na secp256k1 do Bitcoin](bitcoin/README.md)** · Período exato com os parâmetros públicos em Lean e seis modelos pequenos que reproduzem os ciclos em pontos, $x$ e $x^3$.
 
 **[Segunda rodada com C++20, OpenMP e Lean](resultados.md)** · [Classificação para qualquer $j$](classificacao.md) · [Torções e previsões módulo 84](extensao.md)

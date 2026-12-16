@@ -1,0 +1,20 @@
+secp256k1  R = 603083798111021851164432213586916186733528980620181793659401891362073757783
+Resíduos de p, n e p+n módulo 9 = 7 7 5
+T período/R = [32, 16, 16] ciclos = [6, 6, 2]
+D período/R = [3, 3, 1] ciclos = [64, 32, 32]
+TD período/R = [96, 48, 16] ciclos = [2, 2, 2]
+T/D período/R = [96, 48, 16] ciclos = [2, 2, 2]
+Controles abstratos verificados = 4
+Modelos anteriores = 6 afins = 3223752 com inversão ao retornar em x = 6
+Arquivo anterior, classes de ordem prima, outras constantes incluídas = [(-1, 130), (0, 112), (1, 133)]
+20–26 ações (-1,0,+1) = [45, 50, 57] T, D, TD, ambos, quatro, com orientação = [11, 2, 27, 1, 1, 0]
+26–30 ações (-1,0,+1) = [569, 537, 642] T, D, TD, ambos, quatro, com orientação = [143, 37, 271, 5, 5, 3]
+Abscissas por projeção iterada = 41 duplicações diretas = 111445403
+p,n,R,ord_T,ord_D,ord_TD,ord_T_div_D,acao
+33424351,33412801,174025,5568800,522075,16706400,16706400,1
+248310679,248280001,1293125,41380000,3879375,124140000,124140000,1
+307149487,307128769,1599629,51188128,4798887,153564384,153564384,-1
+561370399,561354817,2923723,93559136,8771169,280677408,280677408,1
+588521383,588520897,3065213,98086816,9195639,294260448,294260448,-1
+971116423,971102401,5057825,161850400,15173475,485551200,485551200,-1
+Grafos em ponto, x, x³ verificados em p = 33424351

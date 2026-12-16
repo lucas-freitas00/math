@@ -19,7 +19,42 @@ $(OUT)/laboratorio: cpp/laboratorio.cpp cpp/curvas.hpp cpp/extensao.hpp | $(OUT)
 $(OUT)/precisao: cpp/precisao.cpp cpp/extensao.hpp | $(OUT)
 	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
 
-check: dados provas bitcoin
+check: dados provas bitcoin duplo
+
+SRC_D = bitcoin/duplo
+OUT_D = $(OUT)/duplo
+PROG_D = projecao geometria incidencia
+
+.PHONY: duplo duplo-dados duplo-lean duplo-sanitizar
+duplo: duplo-dados duplo-lean
+
+$(OUT_D): | $(OUT)
+	mkdir -p $@
+
+$(OUT_D)/%: $(SRC_D)/%.cpp | $(OUT_D)
+	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
+
+duplo-dados: $(addprefix $(OUT_D)/,$(PROG_D))
+	$(PY) $(SRC_D)/perfis.py > $(OUT_D)/perfis.csv
+	$(PY) $(SRC_D)/reserva.py > $(OUT_D)/reserva.csv
+	$(OUT_D)/projecao > $(OUT_D)/projecao.csv
+	$(OUT_D)/geometria > $(OUT_D)/geometria.csv
+	$(OUT_D)/incidencia $(OUT_D)/perfis.csv > $(OUT_D)/incidencia.csv
+	$(PY) $(SRC_D)/validar.py $(OUT_D) > $(OUT_D)/resumo.txt
+	set -e; for f in perfis.csv reserva.csv projecao.csv geometria.csv incidencia.csv resumo.txt; do cmp $(SRC_D)/registros/$$f $(OUT_D)/$$f; done
+
+duplo-lean: | $(OUT_D)
+	$(PY) $(SRC_D)/provas.py $(OUT_D) > $(OUT_D)/lean.txt
+	cmp $(SRC_D)/registros/lean.txt $(OUT_D)/lean.txt
+
+duplo-sanitizar: | $(OUT_D)
+	set -e; for f in $(PROG_D); do \
+	    $(CXX) $(SAN) $(FLAGS) $(SRC_D)/$$f.cpp -o $(OUT_D)/$$f-san; \
+	done
+	$(OUT_D)/projecao-san > $(OUT_D)/projecao-san.csv
+	$(OUT_D)/geometria-san > $(OUT_D)/geometria-san.csv
+	$(OUT_D)/incidencia-san $(SRC_D)/registros/perfis.csv > $(OUT_D)/incidencia-san.csv
+	set -e; for f in $(PROG_D); do cmp $(SRC_D)/registros/$$f.csv $(OUT_D)/$$f-san.csv; done
 
 .PHONY: bitcoin bitcoin-dados bitcoin-lean bitcoin-sanitizar
 bitcoin: bitcoin-dados bitcoin-lean

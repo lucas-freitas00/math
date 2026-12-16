@@ -1,5 +1,7 @@
 # O que muda quando usamos a matemática da secp256k1?
 
+**[Rodada seguinte com duplicação e rotação](duplo/README.md)** · Os seis modelos desta página reproduzem a dinâmica de $T$. Todos invertem o sinal no primeiro retorno em $x$ por duplicações, enquanto a secp256k1 preserva o sinal. A nova seleção acrescenta esses testes.
+
 **16 de dezembro de 2026** · [Provas Lean](Periodo.lean) · [Resultados exatos](registros/relatorio.txt) · [109 curvas pequenas](registros/ciclos.csv) · [Rodada anterior](../resultados.md)
 
 **Nenhuma potência do Frobenius conjugado realiza a rotação de ordem 3 da secp256k1 em um ponto racional diferente do infinito.** Mesmo identificando as duas ordenadas de cada abscissa, a rotação continua fora do ciclo. Essa restrição dá um teste para ideias que tentem substituir uma simetria pela outra.
