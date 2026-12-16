@@ -1,0 +1,8 @@
+artigo10=original saidas=13 divergencias=0
+artigo10=sem_corte saidas=13 divergencias=13
+artigo10=sem_peso saidas=13 divergencias=13
+n a texto modelo_continuo teste_1 diferenca_log2
+256 10 52.5 52.521928 54.521928 2.0
+2048 26 160.2 160.238901 162.238901 2.0
+16384 72 459.3 459.281036 461.281036 2.0
+anel_mod25=625 rejeicoes=5 grau_igual_numero_de_nos alias_constante=24

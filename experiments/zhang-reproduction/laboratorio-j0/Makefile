@@ -398,3 +398,59 @@ etapa11-medir: etapa11
 
 etapa11-sanitizar: etapa11
 	bash $(SRC11)/executar.sh "$(SECP256K1)" $(OUT11)/san sanitizar
+
+# Etapa 12. A auditoria usa a amostra arquivada. O alvo amostra requer NumPy.
+SRC12 = etapa12
+OUT12 = $(OUT)/etapa12
+REG12 = $(SRC12)/registros
+PAINEL12 = $(OUT12)/painel
+CPU_A ?= 2
+CPU_B ?= 5
+.PHONY: etapa12 etapa12-dados etapa12-controles etapa12-residuos etapa12-caminhos etapa12-lean etapa12-amostra etapa12-medir etapa12-sanitizar
+etapa12: etapa12-dados etapa12-controles etapa12-residuos etapa12-caminhos etapa12-lean
+
+$(OUT12): | $(OUT)
+	mkdir -p $@
+
+$(PAINEL12): $(SRC12)/painel.cpp | $(OUT12)
+	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
+
+etapa12-amostra: | $(OUT12)
+	python3 -I $(SRC12)/amostra.py > $(OUT12)/entrada.csv
+	cmp $(REG12)/entrada.csv $(OUT12)/entrada.csv
+
+etapa12-controles: | $(OUT12)
+	$(PY) $(SRC12)/auditoria.py artigo > $(OUT12)/artigo.txt
+	cmp $(REG12)/artigo.txt $(OUT12)/artigo.txt
+	$(PY) $(SRC12)/auditoria.py controles > $(OUT12)/controles.csv
+	cmp $(REG12)/controles.csv $(OUT12)/controles.csv
+
+etapa12-residuos: | $(OUT12)
+	$(PY) $(SRC12)/residuo.py > $(OUT12)/residuo.csv
+	cmp $(REG12)/residuo.csv $(OUT12)/residuo.csv
+
+etapa12-caminhos: | $(OUT12)
+	$(PY) $(SRC12)/caminhos.py > $(OUT12)/caminhos.csv
+	cmp $(REG12)/caminhos.csv $(OUT12)/caminhos.csv
+
+etapa12-lean: | $(OUT12)
+	(cd lean && for f in Adjunta Certificado; do lean -j2 -DwarningAsError=true ../$(SRC12)/$$f.lean || exit 1; done) > $(OUT12)/lean.txt
+	cmp $(REG12)/lean.txt $(OUT12)/lean.txt
+
+etapa12-dados: $(PAINEL12)
+	$< > $(OUT12)/custos.csv
+	cmp $(REG12)/custos.csv $(OUT12)/custos.csv
+	$(PY) $(SRC12)/custos.py $(OUT12) $(REG12) > $(OUT12)/resumo.csv
+	cmp $(REG12)/resumo.csv $(OUT12)/resumo.csv
+
+etapa12-medir: etapa12-dados
+	mkdir -p $(OUT12)/medicoes
+	test "$(CPU_A)" != "$(CPU_B)"
+	OMP_NUM_THREADS=1 taskset -c $(CPU_A) $(PAINEL12) --medir > $(OUT12)/medicoes/tempo-$(CPU_A).csv
+	OMP_NUM_THREADS=1 taskset -c $(CPU_B) $(PAINEL12) --medir > $(OUT12)/medicoes/tempo-$(CPU_B).csv
+	$(PY) $(SRC12)/custos.py $(OUT12) $(OUT12)/medicoes $(CPU_A) $(CPU_B) > $(OUT12)/medicoes/resumo.csv
+
+etapa12-sanitizar: | $(OUT12)
+	$(CXX) $(SAN) -fno-pie -no-pie $(FLAGS) $(SRC12)/painel.cpp -o $(OUT12)/painel-san
+	ASAN_OPTIONS=detect_leaks=0 $(OUT12)/painel-san > $(OUT12)/san.csv
+	cmp $(REG12)/custos.csv $(OUT12)/san.csv
