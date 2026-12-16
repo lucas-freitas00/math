@@ -1,0 +1,234 @@
+{
+  "abscissas_fp2": 21969940,
+  "campos": 135,
+  "coortes": {
+    "anomala": {
+      "base_afins": 546,
+      "base_cegos": 0,
+      "base_com_cegos": 0,
+      "base_todos_cegos": 0,
+      "curvas": 1,
+      "torcao_afins": 548,
+      "torcao_cegos": 8,
+      "torcao_com_cegos": 1,
+      "torcao_todos_cegos": 0
+    },
+    "composta": {
+      "base_afins": 224822,
+      "base_cegos": 14972,
+      "base_com_cegos": 98,
+      "base_todos_cegos": 6,
+      "curvas": 113,
+      "torcao_afins": 225128,
+      "torcao_cegos": 8852,
+      "torcao_com_cegos": 69,
+      "torcao_todos_cegos": 7
+    },
+    "estrita": {
+      "base_afins": 8520,
+      "base_cegos": 0,
+      "base_com_cegos": 0,
+      "base_todos_cegos": 0,
+      "curvas": 4,
+      "torcao_afins": 9056,
+      "torcao_cegos": 38,
+      "torcao_com_cegos": 4,
+      "torcao_todos_cegos": 0
+    },
+    "prima_ampliada": {
+      "base_afins": 37290,
+      "base_cegos": 0,
+      "base_com_cegos": 0,
+      "base_todos_cegos": 0,
+      "curvas": 17,
+      "torcao_afins": 36292,
+      "torcao_cegos": 4306,
+      "torcao_com_cegos": 17,
+      "torcao_todos_cegos": 2
+    }
+  },
+  "extensoes": [
+    {
+      "abscissas": 1697809,
+      "ordem": 1697391,
+      "p": 1303
+    },
+    {
+      "abscissas": 3352561,
+      "ordem": 3349983,
+      "p": 1831
+    },
+    {
+      "abscissas": 4592449,
+      "ordem": 4593711,
+      "p": 2143
+    },
+    {
+      "abscissas": 12327121,
+      "ordem": 12327903,
+      "p": 3511
+    }
+  ],
+  "intervalo_p": [
+    131,
+    4095
+  ],
+  "pontos_afins": 542202,
+  "testemunhas": {
+    "anomala_torcao": {
+      "coincide": {
+        "P": [
+          102,
+          47
+        ],
+        "conjugado": [
+          102,
+          500
+        ],
+        "pi": [
+          102,
+          500
+        ]
+      },
+      "distingue": {
+        "P": [
+          2,
+          1
+        ],
+        "conjugado": [
+          32,
+          366
+        ],
+        "pi": [
+          2,
+          546
+        ]
+      },
+      "p": 547
+    },
+    "composta_base": {
+      "coincide": {
+        "P": [
+          21,
+          78
+        ],
+        "conjugado": [
+          21,
+          78
+        ],
+        "pi": [
+          21,
+          78
+        ]
+      },
+      "distingue": {
+        "P": [
+          1,
+          40
+        ],
+        "conjugado": [
+          120,
+          182
+        ],
+        "pi": [
+          1,
+          40
+        ]
+      },
+      "p": 199
+    },
+    "composta_torcao": {
+      "coincide": {
+        "P": [
+          61,
+          25
+        ],
+        "conjugado": [
+          61,
+          126
+        ],
+        "pi": [
+          61,
+          126
+        ]
+      },
+      "distingue": {
+        "P": [
+          1,
+          30
+        ],
+        "conjugado": [
+          74,
+          101
+        ],
+        "pi": [
+          1,
+          121
+        ]
+      },
+      "p": 151
+    },
+    "estrita_torcao": {
+      "coincide": {
+        "P": [
+          11,
+          361
+        ],
+        "conjugado": [
+          11,
+          942
+        ],
+        "pi": [
+          11,
+          942
+        ]
+      },
+      "distingue": {
+        "P": [
+          1,
+          302
+        ],
+        "conjugado": [
+          1143,
+          1278
+        ],
+        "pi": [
+          1,
+          1001
+        ]
+      },
+      "p": 1303
+    },
+    "prima_ampliada_torcao": {
+      "coincide": {
+        "P": [
+          12,
+          55
+        ],
+        "conjugado": [
+          12,
+          108
+        ],
+        "pi": [
+          12,
+          108
+        ]
+      },
+      "distingue": {
+        "P": [
+          2,
+          1
+        ],
+        "conjugado": [
+          100,
+          71
+        ],
+        "pi": [
+          2,
+          162
+        ]
+      },
+      "p": 163
+    }
+  }
+}
