@@ -1,5 +1,7 @@
 # Reprodução dos experimentos de Kaiyi Zhang
 
+**[Décima rodada com cadeias de adição e projeção compartilhada](laboratorio-j0/etapa10/README.md)** · Em 87 potências, a cadeia compacta minimiza passos e produtos entre operandos distintos. Para duas saídas, a projeção antecipada reduz oito ramos a quatro. A etapa documenta também o uso de cadeias na reconstrução pública de pontos do BIP 340.
+
 **16 de dezembro de 2026** · [Análise detalhada](analise.md) · [Registros](registros/) · [Revisão de base](https://github.com/kzoacn/math/commit/2497f9b3a12b89fcedf0568245486fd770fc0ed3)
 
 **[Nona rodada com duas saídas e precisões diferentes](laboratorio-j0/etapa9/README.md)** · A divisão por uma série linear permite compartilhar a interpolação e parar cada expressão no seu próprio grau. Para $r=32$, a economia chega a um piso de 1.163.168 multiplicações por trio. A proporção depende também dos dígitos do segundo expoente.

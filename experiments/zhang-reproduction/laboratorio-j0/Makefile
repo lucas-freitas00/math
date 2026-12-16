@@ -19,7 +19,7 @@ $(OUT)/laboratorio: cpp/laboratorio.cpp cpp/curvas.hpp cpp/extensao.hpp | $(OUT)
 $(OUT)/precisao: cpp/precisao.cpp cpp/extensao.hpp | $(OUT)
 	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
 
-check: dados provas bitcoin duplo etapa5 etapa6 etapa7 etapa8 etapa9
+check: dados provas bitcoin duplo etapa5 etapa6 etapa7 etapa8 etapa9 etapa10
 
 SRC_D = bitcoin/duplo
 OUT_D = $(OUT)/duplo
@@ -293,7 +293,7 @@ etapa9: etapa9-dados etapa9-lean
 $(OUT9): | $(OUT)
 	mkdir -p $@
 
-$(OUT9)/compartilhar: $(SRC9)/compartilhar.cpp cpp/series_truncadas.hpp | $(OUT9)
+$(OUT9)/compartilhar: $(SRC9)/compartilhar.cpp cpp/duas_saidas.hpp cpp/series_truncadas.hpp | $(OUT9)
 	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
 
 etapa9-dados: $(OUT9)/compartilhar
@@ -323,3 +323,49 @@ etapa9-sanitizar: | $(OUT9)
 	$(CXX) $(SAN) $(FLAGS) $(SRC9)/compartilhar.cpp -o $(OUT9)/compartilhar-san
 	$(OUT9)/compartilhar-san $(CURVAS9) > $(OUT9)/san.csv
 	cmp $(REG9)/operacoes.csv $(OUT9)/san.csv
+
+# Décima rodada. Cadeias de adição e projeção antecipada de duas saídas.
+SRC10 = etapa10
+OUT10 = $(OUT)/etapa10
+REG10 = $(SRC10)/registros
+OTIMAS10 = $(REG10)/otimas.csv
+CADEIAS10 = $(REG10)/metodos.csv
+PAINEL10 = $(OUT10)/painel
+.PHONY: etapa10 etapa10-dados etapa10-lean etapa10-medir etapa10-sanitizar
+etapa10: etapa10-dados etapa10-lean
+
+$(OUT10): | $(OUT)
+	mkdir -p $@
+
+$(PAINEL10): $(SRC10)/painel.cpp cpp/duas_saidas.hpp cpp/series_truncadas.hpp | $(OUT10)
+	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
+
+etapa10-dados: $(PAINEL10)
+	$(PY) $(SRC10)/otimas.py > $(OUT10)/otimas.csv
+	$(PY) $(SRC10)/metodos.py > $(OUT10)/metodos.csv
+	cmp $(REG10)/otimas.csv $(OUT10)/otimas.csv
+	cmp $(REG10)/metodos.csv $(OUT10)/metodos.csv
+	$(PY) $(SRC10)/auditar.py $(OUT10)/otimas.csv $(OUT10)/metodos.csv > $(OUT10)/auditoria.csv
+	$(PAINEL10) $(REG8)/curvas.csv $(OUT10)/otimas.csv $(OUT10)/metodos.csv > $(OUT10)/operacoes.csv
+	$(PY) $(SRC10)/escala.py > $(OUT10)/escala.csv
+	$(PY) $(SRC10)/bitcoin.py > $(OUT10)/bitcoin.txt
+	for f in auditoria escala operacoes bitcoin; do \
+	    ext=csv; [ "$$f" != bitcoin ] || ext=txt; \
+	    cmp $(REG10)/$$f.$$ext $(OUT10)/$$f.$$ext; \
+	done
+
+etapa10-lean: | $(OUT10)
+	(cd lean && for f in Cadeias Projecao; do lean -j2 -DwarningAsError=true ../$(SRC10)/$$f.lean; done) > $(OUT10)/lean.txt
+	cmp $(REG10)/lean.txt $(OUT10)/lean.txt
+
+etapa10-medir: $(PAINEL10)
+	mkdir -p $(OUT10)/medicoes
+	set -e; for p in a b; do for t in 1 9; do \
+	    OMP_NUM_THREADS=$$t $< $(REG8)/curvas.csv $(OTIMAS10) $(CADEIAS10) --medir-$$p \
+	        > $(OUT10)/medicoes/tempo-$$p-$$t.csv 2> $(OUT10)/medicoes/rss-$$p-$$t.txt; \
+	done; done
+
+etapa10-sanitizar: $(PAINEL10)
+	$(CXX) $(SAN) $(FLAGS) $(SRC10)/painel.cpp -o $(OUT10)/painel-san
+	ASAN_OPTIONS=detect_leaks=0 $(OUT10)/painel-san $(REG8)/curvas.csv $(OTIMAS10) $(CADEIAS10) > $(OUT10)/san.csv
+	cmp $(REG10)/operacoes.csv $(OUT10)/san.csv

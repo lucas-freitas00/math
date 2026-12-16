@@ -4,7 +4,7 @@
 
 Encontramos duas maneiras de reduzir trabalho repetido. Para calcular uma potência compartilhada entre dois ramos, a projeção antecipada permite calcular a base somente quatro vezes, em vez de oito. Entre as 87 potências pequenas examinadas, uma busca exaustiva encontrou cadeias que minimizam tanto o número de passos quanto os produtos entre operandos distintos.
 
-No maior caso medido, a combinação de cadeia compacta, quadraturas simétricas e projeção antecipada reduziu o total de produtos em **45,2%** frente à cadeia binária avaliada em oito ramos. Essa comparação usa séries truncadas em grau 320. Ela mede uma rotina matemática isolada em curvas sintéticas.
+Para $r=32$ e grau 320, a variante compacta com reaproveitamento, quadraturas simétricas, preparação compartilhada e projeção antecipada reduziu o total de multiplicações em **48,18%** frente à cadeia binária avaliada em oito ramos. Nos 224 trios, foram 947.542.432 multiplicações contra 1.828.499.488. No maior grau medido, 352, a redução foi de **50,42%**. Esses percentuais comparam a contagem de produtos de uma rotina em curvas sintéticas. Veja as linhas de `binaria,oito` e `compacta,projecao` no [painel](registros/operacoes.csv).
 
 ## Resultados
 
@@ -12,8 +12,8 @@ No maior caso medido, a combinação de cadeia compacta, quadraturas simétricas
 |---|---:|
 | Potências verificadas independentemente | 87 |
 | Potências com cadeia mais curta que a binária | 26 |
-| Cadeias e variantes comparadas | 45 graus, 20 combinações por grau |
-| Avaliações instrumentadas no painel completo | 90.720 |
+| Cadeias e variantes comparadas | 45 pares $(r,f)$ e 20 combinações por par |
+| Avaliações instrumentadas no painel completo | 201.600 (45 × 20 × 224) |
 | Demonstrações verificadas em Lean | 28 |
 | Vetores públicos BIP 340 conferidos para reconstrução de pontos | 19 |
 

@@ -1,5 +1,7 @@
 # Laboratório de curvas pequenas com j = 0
 
+**[Décima rodada com cadeias de adição e projeção compartilhada](etapa10/README.md)** · Em 87 potências, a cadeia compacta minimiza passos e produtos entre operandos distintos. Para duas saídas, a projeção antecipada reduz oito ramos a quatro. A etapa documenta também o uso de cadeias na reconstrução pública de pontos do BIP 340.
+
 **[Nona rodada com duas saídas e precisões diferentes](etapa9/README.md)** · A divisão por uma série linear permite compartilhar a interpolação e parar cada expressão no seu próprio grau. Para $r=32$, a economia chega a um piso de 1.163.168 multiplicações por trio. A proporção depende também dos dígitos do segundo expoente.
 
 **[Oitava rodada com tempo, memória e limiares do cancelamento](etapa8/README.md)** · Para $r=32$, a fórmula reduzida economiza produtos até o grau 304. A troca de sinal entre 304 e 305 foi conferida em 224 trios. A etapa também separa as exceções de projeção e verifica os 19 vetores do BIP 340.
