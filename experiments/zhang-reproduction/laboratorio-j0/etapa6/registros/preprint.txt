@@ -1,0 +1,10 @@
+ec-dlog-sqrt12-v1 PDF SHA-256 fc682a2fe65856ab5a1b4a9f66a64c9dc8ff0909346977a341f211a921a86b80
+Manifesto do preprint 22 arquivos. Fontes iguais no ZIP 14
+Manifesto modules.sha256 506 arquivos
+ECSolve.Specification 50 locais na árvore de imports, incluindo a raiz, 63 imports distintos de Mathlib
+ECSolve.Verification 506 locais na árvore de imports, incluindo a raiz, 172 imports distintos de Mathlib
+Interface ECSolve.Specification OK
+Interface ECIdentity.Rate OK
+Interface RateSqrtTwelve OK
+Interface LocalTape OK
+Interface AgainstV1 OK

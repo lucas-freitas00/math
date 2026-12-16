@@ -1,0 +1,7 @@
+p=101 D(1)=24 graus=[4, 8, 17, 21, 34] K_curto=8 falhas_corte=[0, 0, 8, 8, 8] falhas_D_fixo=24/24 falhas_D_fixo_fim=24/24 falhas_sem_limpar=[0, 0, 8, 0, 8] produtos_separados_diferentes=8/8 grau_UW_sem_D=6 T_curto_exato=(76, 69)
+p=257 D(1)=225 graus=[4, 8, 17, 21, 34] K_curto=8 falhas_corte=[0, 0, 7, 8, 8] falhas_D_fixo=24/24 falhas_D_fixo_fim=24/24 falhas_sem_limpar=[0, 0, 8, 0, 8] produtos_separados_diferentes=8/8 grau_UW_sem_D=6 T_curto_exato=(113, 196)
+p=103 D(1)=95 graus=[3, 6, 13, 16, 27] K_curto=10 falhas_corte=[0, 0, 8, 8, 8] falhas_D_fixo=24/24 falhas_D_fixo_fim=24/24 falhas_sem_limpar=[0, 0, 6, 0, 8] produtos_separados_diferentes=8/8 grau_UW_sem_D=4 T_curto_exato=(96, 66)
+p=1303 D(1)=312 graus=[4, 8, 17, 21, 34] K_curto=10 falhas_corte=[0, 0, 8, 8, 8] falhas_D_fixo=24/24 falhas_D_fixo_fim=24/24 falhas_sem_limpar=[0, 0, 8, 0, 8] produtos_separados_diferentes=8/8 grau_UW_sem_D=6 T_curto_exato=(1179, 680)
+K=36 theta=determinante 128 séries | interpolação=quociente 160 polinômios, 5920 coeficientes | S=1 160 valores conferidos
+produto UW sem D (grau <= 6) 32 polinômios e valores conferidos
+controles corte=95 D_fixo=96 D_fixo_fim=96 sem_limpar=62 produtos_separados=32

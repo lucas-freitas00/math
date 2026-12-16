@@ -1,5 +1,7 @@
 # Laboratório de curvas pequenas com j = 0
 
+**[Sexta rodada com interpolação, Frobenius e revisão do preprint](etapa6/README.md)** · Um produto da seção 5 admite grau 6. A cota de 16 pontos é atingida em três dos 245.884 campos do censo e em um exemplo separado com $b=7$.
+
 **[Quinta rodada com isogenias, séries e Lean](etapa5/README.md)** · A orientação prevê um ou quatro núcleos de grau 3. A correção do verificador de Nakamura eliminou as 144 divergências do lote publicado.
 
 **[Quarta rodada com duplicação e orientação](bitcoin/duplo/README.md)** · Como distinguir duas rotações de ordem 3 pela soma de parâmetros módulo 9. Três curvas pequenas reproduzem os períodos e a orientação da secp256k1.

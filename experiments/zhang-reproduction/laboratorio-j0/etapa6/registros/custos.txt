@@ -1,0 +1,11 @@
+mascaras=7 inversoes=2048 percursos=23656
+palavras bits_por_palavra bits_lidos sequencial alternado remapeado
+1 1 1 0 0 0
+2 8 16 30 30 30
+3 1 3 4 4 4
+5 4 20 38 66 38
+8 1 8 14 32 14
+8 8 64 126 312 126
+64 8 512 1022 16832 1022
+256 8 2048 4094 263936 4094
+1024 8 8192 16382 4201472 16382

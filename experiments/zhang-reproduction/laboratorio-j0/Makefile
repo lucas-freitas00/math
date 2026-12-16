@@ -19,7 +19,7 @@ $(OUT)/laboratorio: cpp/laboratorio.cpp cpp/curvas.hpp cpp/extensao.hpp | $(OUT)
 $(OUT)/precisao: cpp/precisao.cpp cpp/extensao.hpp | $(OUT)
 	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
 
-check: dados provas bitcoin duplo etapa5
+check: dados provas bitcoin duplo etapa5 etapa6
 
 SRC_D = bitcoin/duplo
 OUT_D = $(OUT)/duplo
@@ -148,3 +148,39 @@ etapa5-origem: | $(OUT5)
 	test -n "$(NAKAMURA)"
 	$(PY) $(SRC5)/reproduzir.py "$(NAKAMURA)" > $(OUT5)/origem.txt
 	cmp $(SRC5)/registros/origem.txt $(OUT5)/origem.txt
+
+# Sexta rodada. O CSV integral fica em .build com a soma SHA-256 versionada.
+SRC6 = etapa6
+OUT6 = $(OUT)/etapa6
+PY6 = preprint frobenius custos interpolacao
+.PHONY: etapa6 etapa6-dados etapa6-lean etapa6-sanitizar
+etapa6: etapa6-dados etapa6-lean
+
+$(OUT6): | $(OUT)
+	mkdir -p $@
+
+$(OUT6)/%: $(SRC6)/%.cpp | $(OUT6)
+	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
+
+etapa6-dados: $(OUT6)/censo $(OUT6)/testemunhas
+	$(OUT6)/censo > $(OUT6)/censo.csv
+	$(OUT6)/censo --todas > $(OUT6)/todas.csv
+	(cd $(OUT6) && sha256sum todas.csv) > $(OUT6)/todas.sha256
+	$(OUT6)/testemunhas > $(OUT6)/testemunhas.txt
+	$(PY) $(SRC6)/sinais.py $(OUT6)/todas.csv > $(OUT6)/sinais.csv
+	set -e; for f in $(PY6); do $(PY) $(SRC6)/$$f.py > $(OUT6)/$$f.txt; done
+	set -e; for f in censo.csv todas.sha256 sinais.csv testemunhas.txt $(addsuffix .txt,$(PY6)); do \
+	    cmp $(SRC6)/registros/$$f $(OUT6)/$$f; \
+	done
+
+etapa6-lean: | $(OUT6)
+	(set -e; cd lean; for f in Contagem Cancelamento; do lean -j2 -DwarningAsError=true ../$(SRC6)/$$f.lean; done) > $(OUT6)/lean.txt
+	cmp $(SRC6)/registros/lean.txt $(OUT6)/lean.txt
+
+etapa6-sanitizar: | $(OUT6)
+	set -e; for f in censo testemunhas; do \
+	    $(CXX) $(SAN) $(FLAGS) $(SRC6)/$$f.cpp -o $(OUT6)/$$f-san; \
+	    $(OUT6)/$$f-san > $(OUT6)/$$f-san.txt; \
+	done
+	cmp $(SRC6)/registros/censo.csv $(OUT6)/censo-san.txt
+	cmp $(SRC6)/registros/testemunhas.txt $(OUT6)/testemunhas-san.txt
