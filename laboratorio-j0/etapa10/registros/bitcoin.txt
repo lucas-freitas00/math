@@ -1,0 +1,30 @@
+vetor=00 lift_x=ponto_par
+vetor=01 lift_x=ponto_par
+vetor=02 lift_x=ponto_par
+vetor=03 lift_x=ponto_par
+vetor=04 lift_x=ponto_par
+vetor=05 lift_x=sem_raiz
+vetor=06 lift_x=ponto_par
+vetor=07 lift_x=ponto_par
+vetor=08 lift_x=ponto_par
+vetor=09 lift_x=ponto_par
+vetor=10 lift_x=ponto_par
+vetor=11 lift_x=ponto_par
+vetor=12 lift_x=ponto_par
+vetor=13 lift_x=ponto_par
+vetor=14 lift_x=fora_do_campo
+vetor=15 lift_x=ponto_par
+vetor=16 lift_x=ponto_par
+vetor=17 lift_x=ponto_par
+vetor=18 lift_x=ponto_par
+linhas=19 x_distintos=8 potencias=18 pontos=17 sem_raiz=1 fora_do_campo=1
+potencia_binaria quadraturas=253 produtos_gerais=246
+potencia_blocos quadraturas=253 produtos_gerais=13
+juncoes_ate_10=0 juncoes_11=378 minimo_quadraturas_blocos=222 empates=268
+quadraturas_blocos=222 sequencias=268
+quadraturas_blocos=223 sequencias=36
+quadraturas_blocos=224 sequencias=24
+quadraturas_blocos=225 sequencias=33
+quadraturas_blocos=226 sequencias=12
+quadraturas_blocos=227 sequencias=3
+quadraturas_blocos=235 sequencias=2

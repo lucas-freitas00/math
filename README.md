@@ -1,48 +1,67 @@
-<h1 align="center">Math</h1>
+# Reprodução dos experimentos de Kaiyi Zhang
 
-<p align="center">
-  Mathematical preprints, formal proofs, and reproducible experiments<br>
-  <a href="CONTENTS.md">Papers</a> ·
-  <a href="lean/">Lean 4</a> ·
-  <a href="experiments/">Experiments</a> ·
-  <a href="scripts/">Build guides</a>
-</p>
+**[Décima rodada com cadeias de adição e projeção compartilhada](laboratorio-j0/etapa10/README.md)** · Em 87 potências, a cadeia compacta minimiza passos e produtos entre operandos distintos. Para duas saídas, a projeção antecipada reduz oito ramos a quatro. A etapa documenta também o uso de cadeias na reconstrução pública de pontos do BIP 340.
 
-## Results
+**16 de dezembro de 2026** · [Análise detalhada](analise.md) · [Registros](registros/) · [Revisão de base](https://github.com/kzoacn/math/commit/2497f9b3a12b89fcedf0568245486fd770fc0ed3)
 
-### Discrete logarithms
+**[Nona rodada com duas saídas e precisões diferentes](laboratorio-j0/etapa9/README.md)** · A divisão por uma série linear permite compartilhar a interpolação e parar cada expressão no seu próprio grau. Para $r=32$, a economia chega a um piso de 1.163.168 multiplicações por trio. A proporção depende também dos dígitos do segundo expoente.
 
-| Preprint | Worst-case time and Lean 4 scope |
-| :--- | :--- |
-| **Elliptic curves · single-tape algorithm**<br>[PDF][single-pdf] · [Guide][single] · [中&#8288;文][single-zh] | $L_q[1/2,\sqrt{12}]$<br>[Conditional time bounds](lean/ec-dlog-sqrt12/) |
-| **Elliptic curves · machine-checked search**<br>[PDF][verified-pdf] · [Guide][verified] · [中&#8288;文][verified-zh] | $L_q[1/2,c]$<br>[Correctness and bit time](lean/ec-dlog-lean/) |
-| **Binary fields** $\mathbb{F}_{2^n}$<br>[PDF][binary-pdf] · [Guide][binary] · [中&#8288;文][binary-zh] | $\widetilde O(n^{14})$<br>[Correctness and polynomial time](lean/binary-dlog/) |
-| **General finite fields**<br>[PDF][field-pdf] · [Guide][field] · [中&#8288;文][field-zh] | $L_q[1/2,2\sqrt{6}]$<br>[Correctness and weighted cost](lean/dlog/) |
+**[Oitava rodada com tempo, memória e limiares do cancelamento](laboratorio-j0/etapa8/README.md)** · Para $r=32$, a fórmula reduzida economiza produtos até o grau 304. A troca de sinal entre 304 e 305 foi conferida em 224 trios. A etapa também separa as exceções de projeção e verifica os 19 vetores do BIP 340.
 
-The [Lean theorem for elliptic curves](lean/ec-dlog-lean/certified/ECSolve/Verification.lean) leaves $c>0$ unspecified. The $\sqrt{12}$ bound awaits full formal verification.
+**[Sétima rodada sobre cancelamento e complexidade](laboratorio-j0/etapa7/README.md)** · O limite exato para $U^rW^k$ é $k\le 2r$. Uma cota de grau menor preserva a escala quadrática nas famílias formais. O limite de tempo publicado permanece o mesmo.
 
-*These preprints await independent review. The elliptic curve and binary field papers are primarily AI-generated.*
+**[Sexta rodada com interpolação, Frobenius e revisão do preprint](laboratorio-j0/etapa6/README.md)** · Um produto da seção 5 admite grau 6. A cota de 16 pontos é atingida em três dos 245.884 campos do censo e em um exemplo separado com $b=7$.
 
-## Reproduction
+**[Quinta rodada com isogenias, séries e Lean](laboratorio-j0/etapa5/README.md)** · A orientação prevê um ou quatro núcleos de grau 3. A correção do verificador de Nakamura eliminou as 144 divergências do lote publicado.
 
-Run `make list` at the repository root, then follow the [build guide](scripts/) for your project.
+**[Duplicação e rotação na secp256k1](laboratorio-j0/bitcoin/duplo/README.md)** · Acompanhamento dos ciclos de duas operações, critério módulo 9 e três modelos sintéticos para testar novas hipóteses.
 
----
+**[Aplicação à matemática da secp256k1](laboratorio-j0/bitcoin/README.md)** · Períodos do Frobenius conjugado, efeito de identificar os sinais de $y$ e seleção de exemplos pequenos para a próxima etapa.
 
-[Releases](https://github.com/kzoacn/math/releases) · [Version history](history.md) · [Licenses](LICENSE)
+**[Laboratório de curvas pequenas com j = 0](laboratorio-j0/README.md)** · Uma bateria independente compara os conjugados de Frobenius em 135 curvas e suas torções. Inclui [critério de coincidência](laboratorio-j0/criterio.md), [dados](laboratorio-j0/curvas.csv) e comandos próprios para executar somente os testes novos.
 
-[single]: preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/proof-guide.md
-[single-pdf]: preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/paper.pdf
-[single-zh]: preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/GUIDE.zh.md
+A identidade dos pesos coincidiu com a soma geométrica de pontos para todos os alvos das duas curvas pequenas. Em uma delas, 48 pontos tinham a mesma ordem da base e pertenciam a outros subgrupos. O teste identificou os 48 corretamente.
 
-[verified]: preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/proof-guide.md
-[verified-pdf]: preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/paper.pdf
-[verified-zh]: preprints/A-machine-checked-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-16-2026/GUIDE.zh.md
+| Corpo | Ordem da base | Alvos gerais | Com solução | Sem solução | Pesos calculados |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| $\mathbb F_{47}$ | 53 | 50 | 50 | 0 | 2.650 |
+| $\mathbb F_{127}$ | 45 | 132 | 42 | 90 | 5.940 |
+| **Total** | | **182** | **92** | **90** | **8.590** |
 
-[binary]: preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/short-proof.md
-[binary-pdf]: preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/paper.pdf
-[binary-zh]: preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/GUIDE.zh.md
+Também foram verificados seis casos especiais. O teste calcula os prefixos por soma direta. A avaliação subexponencial completa e a recompilação da prova Lean ficaram fora desta reprodução. Para um corpo primo de 256 bits, a fórmula de tamanho do primeiro algoritmo leva ao ramo de busca direta `finiteScan`. Esse cálculo não mede o tempo de execução.
 
-[field]: preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/short-proof.md
-[field-pdf]: preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/paper.pdf
-[field-zh]: preprints/Deterministic-discrete-logarithms-in-finite-fields-via-lattice-Gaussian-sums-December-13-2026/GUIDE.zh.md
+## Como executar
+
+A partir da raiz do repositório, use Python 3.10 ou posterior. Os testes essenciais usam apenas a biblioteca padrão.
+
+```sh
+python3 experiments/zhang-reproduction/verificar.py --essencial
+```
+
+O comando verifica os quatro arquivos de referência por SHA-256, recalcula os pesos e os parâmetros, confere os manifestos e as importações Lean e executa os sete exemplos de [ec-dlog-lean](../ec-dlog-lean/). Os hashes dos arquivos Lean pressupõem os finais de linha LF do repositório.
+
+Para incluir os sete grupos de [ec-dlog-sqrt12](../ec-dlog-sqrt12/), instale a dependência em um ambiente virtual ativo e execute sem opções.
+
+```sh
+python3 -m pip install -r experiments/ec-dlog-sqrt12/requirements.txt
+python3 experiments/zhang-reproduction/verificar.py
+```
+
+O modo mais completo acrescenta os testes de [campos binários](../binary-dlog/). Requer NumPy e g++ com suporte a C++17. A reprodução usou Linux x86-64, Python 3.12.16, mpmath 1.3.0, NumPy 2.3.5 e g++ 14.2.0.
+
+```sh
+python3 -m pip install numpy==2.3.5
+python3 experiments/zhang-reproduction/verificar.py --com-binarios
+```
+
+Os resultados intermediários são gravados em diretórios temporários. A rotina de matrizes compara os dados com os JSON do projeto e ignora as diferenças nos tempos de execução. Os demais programas de campos binários conferem 17 certificados, 5.214 pares pequenos e 699.135 representantes de órbitas de Frobenius no exemplo de grau 21.
+
+## Arquivos e procedência
+
+- [teste_pesos.py](teste_pesos.py) calcula a rede e os prefixos nas duas curvas fixas. Depois compara cada resposta e cada conjunto de pesos não nulos com a órbita geométrica. [Resultados](registros/pesos.json).
+- [tamanho_tabela.py](tamanho_tabela.py) avalia a desigualdade que determina o ramo de execução usando inteiros exatos. [Resultados](registros/tamanho.json).
+- [conferir_fontes.py](conferir_fontes.py) confere os hashes e reconstrói o grafo local de importações por leitura dos arquivos. [Resultados](registros/fontes.json).
+- [verificar.py](verificar.py) compara os dados recalculados e as saídas dos exemplos originais. Os [quatro hashes](registros/referencias.sha256) identificam os arquivos que coincidiram byte a byte com as saídas da reprodução em Linux.
+- Os registros [check1](registros/check1.txt) e [check2](registros/check2.txt) documentam as verificações originais de arquivos e exemplos. O comando acima não refaz as verificações de todos os documentos dos preprints.
+
+As revisões estudadas foram [ec-dlog-lean-v1](https://github.com/kzoacn/math/tree/da1a0f64cfafdffb6dc58934c458d2684a0ea0b2), [ec-dlog-sqrt12-v1](https://github.com/kzoacn/math/tree/90fe9f2b74a83b6138af0063688356711ea81b78) e [binary-dlog-v1.3](https://github.com/kzoacn/math/tree/168dc1e3b353c9ebf66f97795c73689e6b26868b). Os arquivos usados nos testes foram conferidos com a revisão de base. Os scripts do autor são executados em suas pastas originais, sem alterações.
