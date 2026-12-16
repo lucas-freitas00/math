@@ -1,0 +1,11 @@
+'Compartilhar.recupera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compartilhar.unica' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compartilhar.prefixo' depends on axioms: [propext, Quot.sound]
+'Compartilhar.via_serie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compartilhar.crescente' depends on axioms: [propext, Quot.sound]
+'Compartilhar.diferenca' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compartilhar.vantagem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compartilhar.saturacao' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compartilhar.outra_rota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compartilhar.menor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compartilhar.painel32' does not depend on any axioms

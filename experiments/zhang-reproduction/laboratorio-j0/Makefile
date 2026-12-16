@@ -19,7 +19,7 @@ $(OUT)/laboratorio: cpp/laboratorio.cpp cpp/curvas.hpp cpp/extensao.hpp | $(OUT)
 $(OUT)/precisao: cpp/precisao.cpp cpp/extensao.hpp | $(OUT)
 	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
 
-check: dados provas bitcoin duplo etapa5 etapa6 etapa7 etapa8
+check: dados provas bitcoin duplo etapa5 etapa6 etapa7 etapa8 etapa9
 
 SRC_D = bitcoin/duplo
 OUT_D = $(OUT)/duplo
@@ -231,6 +231,8 @@ etapa8: etapa8-dados etapa8-lean
 $(OUT8): | $(OUT)
 	mkdir -p $@
 
+$(OUT8)/ensaio: cpp/series_truncadas.hpp
+
 $(OUT8)/%: $(SRC8)/%.cpp | $(OUT8)
 	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
 
@@ -279,3 +281,45 @@ etapa8-sanitizar: $(OUT8)/curvas.csv
 	cmp $(REG8)/frequencia.csv $(OUT8)/frequencia-san.csv
 	cmp $(REG8)/operacoes.csv $(OUT8)/ensaio-san.csv
 	cmp $(REG8)/limiares.csv $(OUT8)/limiares-san.csv
+
+# Nona rodada. Dois polinômios e três formas de distribuir a precisão.
+SRC9 = etapa9
+OUT9 = $(OUT)/etapa9
+REG9 = $(SRC9)/registros
+CURVAS9 = $(REG8)/curvas.csv
+.PHONY: etapa9 etapa9-dados etapa9-lean etapa9-medir etapa9-sanitizar
+etapa9: etapa9-dados etapa9-lean
+
+$(OUT9): | $(OUT)
+	mkdir -p $@
+
+$(OUT9)/compartilhar: $(SRC9)/compartilhar.cpp cpp/series_truncadas.hpp | $(OUT9)
+	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
+
+etapa9-dados: $(OUT9)/compartilhar
+	$< $(CURVAS9) > $(OUT9)/operacoes.csv
+	$(PY) $(SRC9)/modelo.py $(CURVAS9) $(OUT9)/operacoes.csv > $(OUT9)/modelo.csv
+	$(PY) $(SRC9)/escala.py $(CURVAS9) $(OUT9)/operacoes.csv > $(OUT9)/escala.csv
+	$(PY) $(SRC9)/conferir.py $(CURVAS9) $(OUT9)/operacoes.csv > $(OUT9)/conferencia.csv
+	$(PY) $(SRC9)/tempos.py $(CURVAS9) $(REG9) > $(OUT9)/tempos.csv
+	$(PY) $(SRC9)/grafico.py $(CURVAS9) $(OUT9)/operacoes.csv $(OUT9)/cortes.svg
+	set -e; for f in operacoes modelo escala conferencia tempos; do cmp $(REG9)/$$f.csv $(OUT9)/$$f.csv; done
+	cmp $(SRC9)/cortes.svg $(OUT9)/cortes.svg
+
+etapa9-lean: | $(OUT9)
+	(cd lean && lean -j2 -DwarningAsError=true ../$(SRC9)/Compartilhar.lean) > $(OUT9)/lean.txt
+	cmp $(REG9)/lean.txt $(OUT9)/lean.txt
+
+# A medição produz quatro séries novas e deixa os registros publicados intactos.
+etapa9-medir: $(OUT9)/compartilhar
+	mkdir -p $(OUT9)/medicoes
+	set -e; for p in a b; do for t in 1 9; do \
+	    OMP_NUM_THREADS=$$t $< $(CURVAS9) --medir \
+	        > $(OUT9)/medicoes/tempo-$$p-$$t.csv 2> $(OUT9)/medicoes/rss-$$p-$$t.txt; \
+	done; done
+	$(PY) $(SRC9)/tempos.py $(CURVAS9) $(OUT9)/medicoes > $(OUT9)/medicoes/tempos.csv
+
+etapa9-sanitizar: | $(OUT9)
+	$(CXX) $(SAN) $(FLAGS) $(SRC9)/compartilhar.cpp -o $(OUT9)/compartilhar-san
+	$(OUT9)/compartilhar-san $(CURVAS9) > $(OUT9)/san.csv
+	cmp $(REG9)/operacoes.csv $(OUT9)/san.csv
