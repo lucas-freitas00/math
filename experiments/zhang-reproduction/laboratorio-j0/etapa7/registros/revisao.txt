@@ -1,0 +1,2 @@
+Índices de quatro coordenadas conferidos 6560
+Determinantes líderes inteiros para m = 2 a 20 e dois controles por m

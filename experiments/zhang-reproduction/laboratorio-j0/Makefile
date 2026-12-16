@@ -19,7 +19,7 @@ $(OUT)/laboratorio: cpp/laboratorio.cpp cpp/curvas.hpp cpp/extensao.hpp | $(OUT)
 $(OUT)/precisao: cpp/precisao.cpp cpp/extensao.hpp | $(OUT)
 	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
 
-check: dados provas bitcoin duplo etapa5 etapa6
+check: dados provas bitcoin duplo etapa5 etapa6 etapa7
 
 SRC_D = bitcoin/duplo
 OUT_D = $(OUT)/duplo
@@ -184,3 +184,37 @@ etapa6-sanitizar: | $(OUT6)
 	done
 	cmp $(SRC6)/registros/censo.csv $(OUT6)/censo-san.txt
 	cmp $(SRC6)/registros/testemunhas.txt $(OUT6)/testemunhas-san.txt
+
+# Sétima rodada. Só usa os novos ensaios e os módulos de séries das etapas 5 e 6.
+SRC7 = etapa7
+OUT7 = $(OUT)/etapa7
+TXT7 = potencias estrutura revisao
+.PHONY: etapa7 etapa7-dados etapa7-lean etapa7-sanitizar
+etapa7: etapa7-dados etapa7-lean
+
+$(OUT7): | $(OUT)
+	mkdir -p $@
+
+$(OUT7)/%: $(SRC7)/%.cpp | $(OUT7)
+	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
+
+etapa7-dados: $(OUT7)/censo $(OUT7)/ordens
+	$(OUT7)/censo > $(OUT7)/censo.csv
+	$(OUT7)/ordens > $(OUT7)/ordens.txt
+	$(PY) $(SRC7)/graus.py > $(OUT7)/graus.csv
+	set -e; for f in $(TXT7); do $(PY) $(SRC7)/$$f.py > $(OUT7)/$$f.txt; done
+	set -e; for f in censo.csv graus.csv ordens.txt $(addsuffix .txt,$(TXT7)); do \
+	    cmp $(SRC7)/registros/$$f $(OUT7)/$$f; \
+	done
+
+etapa7-lean: | $(OUT7)
+	(set -e; cd lean; for f in Potencias Grau; do lean -j2 -DwarningAsError=true ../$(SRC7)/$$f.lean; done) > $(OUT7)/lean.txt
+	cmp $(SRC7)/registros/lean.txt $(OUT7)/lean.txt
+
+etapa7-sanitizar: | $(OUT7)
+	set -e; for f in censo ordens; do \
+	    $(CXX) $(SAN) $(FLAGS) $(SRC7)/$$f.cpp -o $(OUT7)/$$f-san; \
+	    $(OUT7)/$$f-san > $(OUT7)/$$f-san.txt; \
+	done
+	cmp $(SRC7)/registros/censo.csv $(OUT7)/censo-san.txt
+	cmp $(SRC7)/registros/ordens.txt $(OUT7)/ordens-san.txt

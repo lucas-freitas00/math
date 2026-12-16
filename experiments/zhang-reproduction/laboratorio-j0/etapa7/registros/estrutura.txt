@@ -1,0 +1,9 @@
+Y=5 expoentes_12=[33, 33, 58]
+Y=7 expoentes_12=[33, 33, 82]
+Y=9 expoentes_12=[33, 33, 114]
+Y=11 expoentes_12=[33, 33, 154]
+Y=17 expoentes_12=[33, 33, 322]
+F_13, Y=5, expoente 58 em delta, sem o fator externo constante
+u=(2, 5, 3) S=10 X=0 X3=9 ramo=8 peso=1 projetado=8
+u=(5, 2, 3) S=6 X=12 X3=7 ramo=12 peso=2 projetado=11
+u=(6, 3, 5) S=4 X=7 X3=0 ramo=10 peso=0 projetado=0

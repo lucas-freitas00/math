@@ -1,5 +1,7 @@
 # Laboratório de curvas pequenas com j = 0
 
+**[Sétima rodada sobre cancelamento e complexidade](etapa7/README.md)** · O limite exato para $U^rW^k$ é $k\le 2r$. Uma cota de grau menor preserva a escala quadrática nas famílias formais. O limite de tempo publicado permanece o mesmo.
+
 **[Sexta rodada com interpolação, Frobenius e revisão do preprint](etapa6/README.md)** · Um produto da seção 5 admite grau 6. A cota de 16 pontos é atingida em três dos 245.884 campos do censo e em um exemplo separado com $b=7$.
 
 **[Quinta rodada com isogenias, séries e Lean](etapa5/README.md)** · A orientação prevê um ou quatro núcleos de grau 3. A correção do verificador de Nakamura eliminou as 144 divergências do lote publicado.

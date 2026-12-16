@@ -1,0 +1,6 @@
+p=101 h=70 E1=74 psi3=97 graus_UW2_deltaUW3=[8, 11] UW2_corte8=8/8 polos_projetados=72/72 perdas_por_k=[0, 0, 0] erros_sem_um_delta=72/72
+p=257 h=69 E1=65 psi3=143 graus_UW2_deltaUW3=[8, 11] UW2_corte8=8/8 polos_projetados=72/72 perdas_por_k=[0, 0, 0] erros_sem_um_delta=72/72
+p=103 h=69 E1=47 psi3=68 graus_UW2_deltaUW3=[6, 8] UW2_corte8=8/8 polos_projetados=60/72 perdas_por_k=[6, 0, 6] erros_sem_um_delta=60/72
+p=1303 h=1014 E1=489 psi3=146 graus_UW2_deltaUW3=[8, 11] UW2_corte8=8/8 polos_projetados=72/72 perdas_por_k=[0, 0, 0] erros_sem_um_delta=72/72
+pares=18 reducoes=72 polos_exatos_base=36 projecoes=576 coeficientes=21312 valores_finais=576
+polos_projetados=276 erros_sem_um_delta=276 controles=288

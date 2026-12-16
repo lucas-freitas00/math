@@ -1,0 +1,14 @@
+p=101 sinal=-1 indices=288 arcos=3456 ordem_maior=42 minimos_divergentes=0
+p=101 sinal=1 indices=288 arcos=3456 ordem_maior=42 minimos_divergentes=0
+p=101 polos_e_coeficientes=48 OK
+p=103 sinal=-1 indices=288 arcos=3456 ordem_maior=28 minimos_divergentes=0
+p=103 sinal=1 indices=288 arcos=3456 ordem_maior=28 minimos_divergentes=0
+p=103 polos_e_coeficientes=48 OK
+p=257 sinal=-1 indices=288 arcos=3456 ordem_maior=15 minimos_divergentes=0
+p=257 sinal=1 indices=288 arcos=3456 ordem_maior=15 minimos_divergentes=0
+p=257 polos_e_coeficientes=48 OK
+p=1303 sinal=-1 indices=288 arcos=3456 ordem_maior=0 minimos_divergentes=0
+p=1303 sinal=1 indices=288 arcos=3456 ordem_maior=0 minimos_divergentes=0
+p=1303 polos_e_coeficientes=48 OK
+p=5 a=1 b=1 arcos=4 ordem_det=5 polo_W_55=20
+p=5 a=0 b=1 arcos=2 ordem_det=25 polo_W_55=0
