@@ -1,0 +1,6 @@
+p=1303 abscissas=1697809 normas divergentes=0 ordem direta=1697391 ordem com simetrias=1697391
+  Cubo em 32 bits     total=1697425 caracteres divergentes=7884
+  Produto em 32 bits  total=1697391 caracteres divergentes=0
+p=8191 abscissas=67092481 normas divergentes=0 ordem direta=67076103 ordem com simetrias=67076103
+  Cubo em 32 bits     total=67100518 caracteres divergentes=28274508
+  Produto em 32 bits  total=67080259 caracteres divergentes=1000650

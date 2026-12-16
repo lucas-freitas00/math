@@ -1,5 +1,9 @@
 # Laboratório de curvas pequenas com j = 0
 
+**[Segunda rodada com C++20, OpenMP e Lean](resultados.md)** · [Classificação para qualquer $j$](classificacao.md) · [Torções e previsões módulo 84](extensao.md)
+
+## Primeira rodada em Python
+
 **16 de dezembro de 2026** · [Demonstração](criterio.md) · [Dados por campo](curvas.csv) · [Resumo e exemplos](resumo.json)
 
 **Testar todos os pontos de uma curva pequena pode deixar passar uma escolha errada de Frobenius.** Isso aconteceu em 6 das 135 curvas de base e em 9 das 135 torções. Nas quatro curvas que mais se aproximam do perfil escolhido da secp256k1, cada um dos 8.520 pontos afins da base distinguiu os dois conjugados.

@@ -1,0 +1,10 @@
+p = 7 mod 12, campos=249, classes=1494
+pontos afins=5745330, coincidências=236736, classes totais=60
+campos por forma [(1, 16), (3, 14)]
+coincidências afins opostas e frequências [(0, 22), (2, 8), (3, 22), (11, 8)]
+sinais totais para c=7 e frequências (0 se nenhum) [(-1, 14), (0, 229), (1, 6)]
+filtros de ordem e congruências, c livre (p,c,N) [(367, 363, 337), (1039, 1032, 1033), (1087, 1085, 1033), (1303, 7, 1249), (1567, 1565, 1489), (1831, 7, 1753), (2143, 7, 2089), (3079, 3072, 3001), (3511, 7, 3433), (4327, 4325, 4273), (4759, 4750, 4657), (5791, 5787, 5641), (7591, 7589, 7561), (7927, 5, 7753)]
+p = 1 mod 12, campos=242, classes=1452
+pontos afins=5789820, coincidências=152112, classes totais=41
+campos por forma [(0, 9), (1, 9), (3, 7)]
+coincidências afins opostas e frequências [(0, 12), (2, 4), (3, 17), (11, 5), (15, 3)]

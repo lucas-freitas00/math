@@ -1,0 +1,11 @@
+Lean 4.30.0-rc2
+Criterio.divisibilidade_traco  Classical.choice, Quot.sound, propext
+Criterio.quocientes  Classical.choice, Quot.sound, propext
+Criterio.criterio_norma  Classical.choice, Quot.sound, propext
+Criterio.criterio  Classical.choice, Quot.sound, propext
+Contagem.mdc_tres  Classical.choice, Quot.sound, propext
+Contagem.mdc_primitivo  Classical.choice, Quot.sound, propext
+Contagem.contagem  Classical.choice, Quot.sound, propext
+Contagem.contagem_afim  Classical.choice, Quot.sound, propext
+Classificacao.divisor_elementar  Classical.choice, Quot.sound, propext
+Classificacao.contagem_candidata  Classical.choice, Quot.sound, propext

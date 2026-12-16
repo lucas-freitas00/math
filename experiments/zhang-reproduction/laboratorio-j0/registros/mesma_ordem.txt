@@ -1,0 +1,11 @@
+p=211, N=225, modelos não singulares examinados por classes=44310
+Com N=225: 10 classes e 980 modelos
+C afim | classes | modelos | classes com j=0
+14 | 6 | 630 | 0
+44 | 2 | 210 | 0
+74 | 1 | 105 | 0
+224 | 1 | 35 | 1
+a=0, b=-7, N=225, C=224
+a=1, b=74, N=225, C=14
+a=1, b=132, N=225, C=44
+a=2, b=116, N=225, C=74
