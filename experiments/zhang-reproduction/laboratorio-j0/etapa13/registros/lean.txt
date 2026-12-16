@@ -1,0 +1,11 @@
+'Custos.diferenca' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Custos.uma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Custos.varias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Custos.fracao' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Custos.margem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Custos.relativo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Custos.vetores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Custos.horner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Custos.excecao' does not depend on any axioms
+'Custos.nos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Custos.atinge' depends on axioms: [propext, Classical.choice, Quot.sound]

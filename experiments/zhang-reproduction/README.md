@@ -1,5 +1,7 @@
 # Reprodução dos experimentos de Kaiyi Zhang
 
+**[Etapa 13 sobre o custo global](laboratorio-j0/etapa13/README.md)** · A projeção preserva a cota publicada de $L_q[1/2,\sqrt{12}]$. No maior lote cronometrado, com amostras geradas por Horner, a projeção economizou de 12,8% a 14,3% do tempo total do ensaio sintético. O limite de um terço para a economia de produtos tem uma hipótese sobre o número de nós, verificada em Lean.
+
 **[Etapa 12 sobre projeção escalar e igualdade polinomial](laboratorio-j0/etapa12/README.md)** · As 13 saídas do artigo 10 foram reproduzidas. Construímos quatro casos em que três controles ocultam um erro nos coeficientes. Para o produto da etapa 6, um fator de grau até seis permite uma verificação exata com sete condições.
 
 **[Etapa 11 com medições na libsecp256k1](laboratorio-j0/etapa11/README.md)** · Das 268 cadeias empatadas, 202 reduzem o pico de valores simultâneos de sete para seis no modelo. Em três das quatro alternativas testadas, o GCC estimou 48 bytes a menos de pilha na função de raiz com `-O3`. Não houve aceleração consistente na verificação pública.

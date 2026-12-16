@@ -1,0 +1,5 @@
+1872 polinômios com escolhas de anel e nós, reconstrução e projeção concordam
+7488 avaliações individuais sem divisibilidade por p
+1576 erros quando a soma é reduzida módulo p antes da divisão
+Cortes distintos para H=t² em F7, (0, 1)
+Pesos distintos para H=t em F7, (1, 2)

@@ -454,3 +454,50 @@ etapa12-sanitizar: | $(OUT12)
 	$(CXX) $(SAN) -fno-pie -no-pie $(FLAGS) $(SRC12)/painel.cpp -o $(OUT12)/painel-san
 	ASAN_OPTIONS=detect_leaks=0 $(OUT12)/painel-san > $(OUT12)/san.csv
 	cmp $(REG12)/custos.csv $(OUT12)/san.csv
+
+# Etapa 13. Contagem exata, auditoria da escala e tempos do ensaio sintético.
+SRC13 = etapa13
+OUT13 = $(OUT)/etapa13
+REG13 = $(SRC13)/registros
+MED13 = $(OUT13)/medicoes
+PAINEL13 = $(OUT13)/painel
+.PHONY: etapa13 etapa13-escala etapa13-lean etapa13-dados etapa13-sanitizar etapa13-medir
+
+etapa13: etapa13-escala etapa13-lean etapa13-dados
+
+$(OUT13): | $(OUT)
+	mkdir -p $@
+
+$(PAINEL13): $(SRC13)/painel.cpp | $(OUT13)
+	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
+
+etapa13-escala: | $(OUT13)
+	$(PY) $(SRC13)/escala.py $(OUT13)
+	cmp $(REG13)/escala.csv $(OUT13)/escala.csv
+	cmp $(REG13)/intervalos.csv $(OUT13)/intervalos.csv
+	$(PY) $(SRC13)/grupos.py > $(OUT13)/grupos.txt
+	cmp $(REG13)/grupos.txt $(OUT13)/grupos.txt
+
+etapa13-lean: | $(OUT13)
+	(cd lean && lean -j2 -DwarningAsError=true ../$(SRC13)/Custos.lean) > $(OUT13)/lean.txt
+	cmp $(REG13)/lean.txt $(OUT13)/lean.txt
+
+etapa13-dados: $(PAINEL13)
+	$< > $(OUT13)/bruto.csv
+	$(PY) $(SRC13)/conferir.py $(OUT13) > $(OUT13)/resumo.txt
+	cmp $(REG13)/custos.csv $(OUT13)/custos.csv
+	cmp $(REG13)/resumo.txt $(OUT13)/resumo.txt
+	$(PY) $(SRC13)/conferir.py $(OUT13) $(REG13) 2 5 > $(OUT13)/tempos.csv
+	cmp $(REG13)/tempos.csv $(OUT13)/tempos.csv
+
+etapa13-sanitizar: etapa13-dados
+	$(CXX) $(SAN) -fno-pie -no-pie $(FLAGS) $(SRC13)/painel.cpp -o $(OUT13)/painel-san
+	ASAN_OPTIONS=detect_leaks=0 $(OUT13)/painel-san > $(OUT13)/san.csv
+	cmp $(OUT13)/bruto.csv $(OUT13)/san.csv
+
+etapa13-medir: etapa13-dados
+	mkdir -p $(MED13)
+	test "$(CPU_A)" != "$(CPU_B)"
+	OMP_NUM_THREADS=1 taskset -c $(CPU_A) $(PAINEL13) --medir > $(MED13)/tempo-$(CPU_A).csv
+	OMP_NUM_THREADS=1 taskset -c $(CPU_B) $(PAINEL13) --medir > $(MED13)/tempo-$(CPU_B).csv
+	$(PY) $(SRC13)/conferir.py $(OUT13) $(MED13) $(CPU_A) $(CPU_B) > $(MED13)/tempos.csv

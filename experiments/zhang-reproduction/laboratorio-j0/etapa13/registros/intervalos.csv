@@ -1,0 +1,7 @@
+inicio,fim,g,maior_sem_D,quantidade
+64,72,1,nos,9
+73,84,1,externo,12
+85,110,1,nos,26
+111,114,1,externo,4
+115,4096,1,nos,3982
+4097,65536,2,externo,61440

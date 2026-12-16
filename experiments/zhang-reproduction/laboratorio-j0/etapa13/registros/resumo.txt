@@ -1,0 +1,4 @@
+66 casos, 15012 saídas por rota iguais à fórmula binomial
+Produtos em relação à tabela, 48 reduções, 6 empates, 12 aumentos
+44 casos com N >= 2(K+1), todos abaixo de 1/3 de economia
+11 casos com economia >= 1/3 fora da hipótese
