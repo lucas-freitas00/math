@@ -1,0 +1,21 @@
+casos_campo=277 metodos=7
+vetor=00 ponto=1 aceita=1 bytes=32
+vetor=01 ponto=1 aceita=1 bytes=32
+vetor=02 ponto=1 aceita=1 bytes=32
+vetor=03 ponto=1 aceita=1 bytes=32
+vetor=04 ponto=1 aceita=1 bytes=32
+vetor=05 ponto=0 aceita=0 bytes=32
+vetor=06 ponto=1 aceita=0 bytes=32
+vetor=07 ponto=1 aceita=0 bytes=32
+vetor=08 ponto=1 aceita=0 bytes=32
+vetor=09 ponto=1 aceita=0 bytes=32
+vetor=10 ponto=1 aceita=0 bytes=32
+vetor=11 ponto=1 aceita=0 bytes=32
+vetor=12 ponto=1 aceita=0 bytes=32
+vetor=13 ponto=1 aceita=0 bytes=32
+vetor=14 ponto=0 aceita=0 bytes=32
+vetor=15 ponto=1 aceita=1 bytes=0
+vetor=16 ponto=1 aceita=1 bytes=1
+vetor=17 ponto=1 aceita=1 bytes=17
+vetor=18 ponto=1 aceita=1 bytes=100
+vetores=19 pontos=17 aceitas=9

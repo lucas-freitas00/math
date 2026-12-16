@@ -369,3 +369,32 @@ etapa10-sanitizar: $(PAINEL10)
 	$(CXX) $(SAN) $(FLAGS) $(SRC10)/painel.cpp -o $(OUT10)/painel-san
 	ASAN_OPTIONS=detect_leaks=0 $(OUT10)/painel-san $(REG8)/curvas.csv $(OTIMAS10) $(CADEIAS10) > $(OUT10)/san.csv
 	cmp $(REG10)/operacoes.csv $(OUT10)/san.csv
+
+# Décima primeira rodada. Os testes numéricos arquivados independem do código externo.
+SRC11 = etapa11
+OUT11 = $(OUT)/etapa11
+REG11 = $(SRC11)/registros
+MED11 = $(OUT11)/medicoes
+SECP256K1 ?= $(OUT11)/upstream
+.PHONY: etapa11 etapa11-medir etapa11-sanitizar
+
+etapa11:
+	$(PY) $(SRC11)/cadeias.py $(OUT11)/gerados
+	cmp $(REG11)/cadeias.csv $(OUT11)/gerados/cadeias.csv
+	$(PY) $(SRC11)/resumo.py $(REG11) > $(OUT11)/resumo.txt
+	cmp $(REG11)/resumo.txt $(OUT11)/resumo.txt
+	$(PY) $(SRC11)/api.py $(REG11) > $(OUT11)/integracao.txt
+	cmp $(REG11)/integracao.txt $(OUT11)/integracao.txt
+	$(PY) $(SRC11)/resumo.py $(REG11)/replica > $(OUT11)/resumo-replica.txt
+	cmp $(REG11)/replica/resumo.txt $(OUT11)/resumo-replica.txt
+	$(PY) $(SRC11)/api.py $(REG11)/replica > $(OUT11)/integracao-replica.txt
+	cmp $(REG11)/replica/integracao.txt $(OUT11)/integracao-replica.txt
+
+etapa11-medir: etapa11
+	bash $(SRC11)/executar.sh "$(SECP256K1)" $(MED11) medir
+	$(PY) $(SRC11)/resumo.py $(MED11) > $(MED11)/resumo.txt
+	bash $(SRC11)/executar.sh "$(SECP256K1)" $(MED11) integrar
+	$(PY) $(SRC11)/api.py $(MED11) > $(MED11)/integracao.txt
+
+etapa11-sanitizar: etapa11
+	bash $(SRC11)/executar.sh "$(SECP256K1)" $(OUT11)/san sanitizar

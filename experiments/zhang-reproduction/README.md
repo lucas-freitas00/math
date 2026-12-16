@@ -1,5 +1,7 @@
 # Reprodução dos experimentos de Kaiyi Zhang
 
+**[Etapa 11 com medições na libsecp256k1](laboratorio-j0/etapa11/README.md)** · Das 268 cadeias empatadas, 202 reduzem o pico de valores simultâneos de sete para seis no modelo. Em três das quatro alternativas testadas, o GCC estimou 48 bytes a menos de pilha na função de raiz com `-O3`. Não houve aceleração consistente na verificação pública.
+
 **[Décima rodada com cadeias de adição e projeção compartilhada](laboratorio-j0/etapa10/README.md)** · Em 87 potências, a cadeia compacta minimiza passos e produtos entre operandos distintos. Para duas saídas, a projeção antecipada reduz oito ramos a quatro. A etapa documenta também o uso de cadeias na reconstrução pública de pontos do BIP 340.
 
 **16 de dezembro de 2026** · [Análise detalhada](analise.md) · [Registros](registros/) · [Revisão de base](https://github.com/kzoacn/math/commit/2497f9b3a12b89fcedf0568245486fd770fc0ed3)

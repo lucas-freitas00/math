@@ -1,0 +1,44 @@
+O3, controle com .text idêntico, 24 rodadas por método
+ponto ns/chamada e economia pareada em % sobre a oficial
+oficial ns=2770.799 economia=0.000 [0.000, 0.000] A=0.000 B=0.000 vitorias=0/24
+controle ns=2794.655 economia=-0.296 [-3.513, 0.730] A=-0.503 B=0.268 vitorias=9/24
+alt1 ns=2826.449 economia=-1.744 [-3.354, -0.900] A=-1.934 B=-1.694 vitorias=2/24
+alt2 ns=2818.689 economia=-1.562 [-3.083, 0.033] A=-2.442 B=-0.605 vitorias=6/24
+alt3 ns=2815.677 economia=-1.435 [-3.173, -0.149] A=-1.642 B=-0.124 vitorias=5/24
+alt4 ns=3007.885 economia=-8.227 [-10.334, -7.166] A=-8.875 B=-7.662 vitorias=0/24
+verificar ns/chamada e economia pareada em % sobre a oficial
+oficial ns=20893.054 economia=0.000 [0.000, 0.000] A=0.000 B=0.000 vitorias=0/24
+controle ns=21149.008 economia=-1.027 [-3.035, 1.652] A=-1.380 B=-0.400 vitorias=10/24
+alt1 ns=21253.119 economia=-0.892 [-2.632, 0.757] A=-1.042 B=0.005 vitorias=8/24
+alt2 ns=21216.997 economia=-1.097 [-2.597, 0.244] A=-0.988 B=-1.606 vitorias=9/24
+alt3 ns=21314.543 economia=-1.575 [-3.190, 0.091] A=-1.866 B=-0.874 vitorias=6/24
+alt4 ns=21178.968 economia=-1.005 [-3.277, 0.179] A=-1.298 B=-0.534 vitorias=8/24
+completa ns/chamada e economia pareada em % sobre a oficial
+oficial ns=23786.118 economia=0.000 [0.000, 0.000] A=0.000 B=0.000 vitorias=0/24
+controle ns=23964.101 economia=-0.765 [-2.470, 1.287] A=-1.243 B=-0.705 vitorias=9/24
+alt1 ns=24046.452 economia=-0.721 [-1.785, 0.277] A=-0.339 B=-1.095 vitorias=7/24
+alt2 ns=23866.160 economia=-0.569 [-1.386, 0.612] A=-1.242 B=-0.263 vitorias=9/24
+alt3 ns=24050.283 economia=-0.927 [-2.361, 0.811] A=-1.440 B=-0.578 vitorias=9/24
+alt4 ns=24211.153 economia=-0.756 [-3.792, 0.120] A=-1.245 B=-0.756 vitorias=8/24
+O2, controle com .text idêntico, 24 rodadas por método
+ponto ns/chamada e economia pareada em % sobre a oficial
+oficial ns=2856.611 economia=0.000 [0.000, 0.000] A=0.000 B=0.000 vitorias=0/24
+controle ns=2849.148 economia=-0.027 [-0.971, 2.328] A=0.251 B=-0.153 vitorias=12/24
+alt1 ns=2834.079 economia=1.415 [-1.436, 2.377] A=0.932 B=1.818 vitorias=16/24
+alt2 ns=2820.428 economia=1.392 [-0.117, 2.899] A=1.784 B=0.632 vitorias=18/24
+alt3 ns=2832.875 economia=1.046 [0.183, 2.256] A=1.344 B=0.939 vitorias=19/24
+alt4 ns=2817.918 economia=1.001 [-0.523, 3.174] A=1.001 B=0.994 vitorias=16/24
+verificar ns/chamada e economia pareada em % sobre a oficial
+oficial ns=21883.455 economia=0.000 [0.000, 0.000] A=0.000 B=0.000 vitorias=0/24
+controle ns=21973.414 economia=0.347 [-1.007, 2.942] A=0.473 B=0.137 vitorias=15/24
+alt1 ns=22180.000 economia=0.090 [-0.985, 2.720] A=0.317 B=-0.203 vitorias=14/24
+alt2 ns=22066.712 economia=-0.132 [-1.446, 2.418] A=0.157 B=-0.288 vitorias=12/24
+alt3 ns=21950.353 economia=0.192 [-0.536, 3.098] A=0.601 B=-0.203 vitorias=12/24
+alt4 ns=23829.834 economia=-7.049 [-9.496, -4.584] A=-6.338 B=-8.713 vitorias=2/24
+completa ns/chamada e economia pareada em % sobre a oficial
+oficial ns=24778.777 economia=0.000 [0.000, 0.000] A=0.000 B=0.000 vitorias=0/24
+controle ns=24970.279 economia=0.096 [-0.986, 1.864] A=1.114 B=-0.255 vitorias=12/24
+alt1 ns=24860.865 economia=0.133 [-1.924, 1.966] A=-0.775 B=0.133 vitorias=13/24
+alt2 ns=24667.841 economia=0.499 [-0.721, 1.716] A=-0.083 B=0.784 vitorias=15/24
+alt3 ns=25106.269 economia=-0.306 [-2.353, 0.728] A=-0.154 B=-1.077 vitorias=9/24
+alt4 ns=26570.728 economia=-6.346 [-8.006, -5.139] A=-5.500 B=-7.217 vitorias=1/24

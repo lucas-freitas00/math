@@ -1,0 +1,65 @@
+cadeias=268 pico6=202 pico7=66 minimo_ponderado=1193 empates=4
+casos_campo=277 metodos=7 vetores=19 pontos=17 aceitas=9
+bench e bench_internal (O3), mediana [Q1, Q3] em ns das médias divulgadas
+field_mul 11.200 [11.150, 11.400]
+field_sqr 10.400 [10.250, 10.550]
+field_sqrt 2790.000 [2765.000, 2810.000]
+schnorrsig_verify 26200.000 [26000.000, 27250.000]
+
+O3, 40 rodadas por método, ns/chamada e pilha estática em bytes
+oficial 3093.917 [3057.834, 3175.955] pilha=280
+controle 2811.907 [2775.508, 2852.376] pilha=264
+alt1 2789.906 [2743.204, 2873.790] pilha=216
+alt2 2806.445 [2749.630, 2873.090] pilha=216
+alt3 2805.109 [2758.495, 2882.207] pilha=216
+alt4 2786.320 [2745.820, 2898.252] pilha=280
+binaria 5409.203 [5340.818, 5548.630] pilha=104
+ponto 3172.603 [3094.614, 3234.592] pilha=-
+verificar 21263.577 [20958.837, 21918.428] pilha=-
+completa 24284.250 [23949.236, 24786.332] pilha=-
+economia pareada em %, positivo indica menor duração
+controle/oficial 9.295 [8.292, 10.433] A=9.521 B=8.971 vitorias=39/40
+alt1/oficial 9.823 [8.727, 10.862] A=10.200 B=9.620 vitorias=38/40
+alt2/oficial 10.009 [8.146, 11.090] A=10.501 B=9.617 vitorias=38/40
+alt3/oficial 9.448 [8.107, 10.995] A=10.467 B=9.280 vitorias=37/40
+alt4/oficial 10.267 [7.707, 11.060] A=10.555 B=10.101 vitorias=36/40
+binaria/oficial -74.365 [-77.556, -71.769] A=-74.218 B=-75.081 vitorias=0/40
+oficial/controle -10.248 [-11.648, -9.042] A=-10.522 B=-9.856 vitorias=1/40
+alt1/controle 0.605 [-0.435, 1.675] A=0.466 B=0.605 vitorias=29/40
+alt2/controle 0.380 [-1.460, 1.727] A=0.093 B=0.439 vitorias=22/40
+alt3/controle 0.319 [-1.549, 1.397] A=0.277 B=0.319 vitorias=24/40
+alt4/controle 0.842 [-0.884, 2.007] A=0.889 B=0.828 vitorias=25/40
+binaria/controle -92.749 [-95.240, -90.762] A=-92.619 B=-92.929 vitorias=0/40
+oficial/completa em % 12.851 [12.581, 13.000]
+ponto/completa em % 13.073 [12.863, 13.210]
+economia com ponto pronto em % 12.414 [10.671, 13.438]
+economia oficial sobre binária em % 42.649 [41.782, 43.680]
+
+O2, 40 rodadas por método, ns/chamada e pilha estática em bytes
+oficial 2736.369 [2718.912, 2788.951] pilha=296
+controle 2734.247 [2718.173, 2770.784] pilha=264
+alt1 2741.274 [2720.594, 2791.758] pilha=216
+alt2 2729.420 [2717.469, 2788.250] pilha=216
+alt3 2743.131 [2716.505, 2809.044] pilha=216
+alt4 2738.791 [2715.676, 2793.890] pilha=264
+binaria 5367.337 [5326.959, 5476.726] pilha=104
+ponto 2781.435 [2765.976, 2820.795] pilha=-
+verificar 21375.056 [21190.262, 21730.117] pilha=-
+completa 24192.690 [24057.525, 24491.288] pilha=-
+economia pareada em %, positivo indica menor duração
+controle/oficial 0.433 [-0.374, 1.293] A=0.465 B=0.297 vitorias=25/40
+alt1/oficial 0.071 [-1.127, 0.448] A=0.195 B=-0.777 vitorias=21/40
+alt2/oficial -0.143 [-1.346, 1.211] A=0.166 B=-0.149 vitorias=19/40
+alt3/oficial -0.314 [-2.573, 0.688] A=-0.208 B=-0.842 vitorias=17/40
+alt4/oficial -0.515 [-1.920, 0.745] A=0.432 B=-0.652 vitorias=17/40
+binaria/oficial -95.896 [-98.900, -93.890] A=-96.161 B=-95.851 vitorias=0/40
+oficial/controle -0.435 [-1.311, 0.373] A=-0.468 B=-0.299 vitorias=15/40
+alt1/controle -0.482 [-1.258, 0.334] A=-0.398 B=-0.930 vitorias=15/40
+alt2/controle -0.211 [-1.636, 1.181] A=-0.193 B=-0.211 vitorias=17/40
+alt3/controle -0.203 [-3.055, 0.267] A=-0.096 B=-0.448 vitorias=16/40
+alt4/controle -0.161 [-1.413, 0.817] A=-0.161 B=-0.327 vitorias=18/40
+binaria/controle -96.578 [-101.148, -94.105] A=-97.210 B=-96.321 vitorias=0/40
+oficial/completa em % 11.342 [11.217, 11.410]
+ponto/completa em % 11.503 [11.341, 11.640]
+economia com ponto pronto em % 12.038 [11.168, 12.552]
+economia oficial sobre binária em % 48.952 [48.424, 49.723]

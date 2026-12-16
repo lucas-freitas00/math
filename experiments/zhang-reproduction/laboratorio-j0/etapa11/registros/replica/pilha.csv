@@ -1,0 +1,15 @@
+compilacao,metodo,bytes,tipo
+O3,alt1,216,static
+O3,alt2,216,static
+O3,alt3,216,static
+O3,alt4,280,static
+O3,binaria,104,static
+O3,controle,264,static
+O3,oficial,280,static
+O2,alt1,216,static
+O2,alt2,216,static
+O2,alt3,216,static
+O2,alt4,264,static
+O2,binaria,104,static
+O2,controle,264,static
+O2,oficial,296,static

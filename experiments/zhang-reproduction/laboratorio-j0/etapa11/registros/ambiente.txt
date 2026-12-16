@@ -1,0 +1,4 @@
+gcc (Debian 14.2.0-19) 14.2.0
+x86_64
+AMD EPYC 9V45 96-Core Processor
+cpu=2
