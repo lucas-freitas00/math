@@ -1,0 +1,56 @@
+[
+  {
+    "p": 47,
+    "pontos": 53,
+    "discriminante": 25,
+    "periodo": 53,
+    "retornos": [
+      53
+    ],
+    "especiais": 3,
+    "alvos_rede": 50,
+    "pesos_de_alvo": 2650,
+    "ordens_fora_do_subgrupo": {},
+    "mesma_ordem_fora_do_subgrupo": 0,
+    "com_solucao_rede": 50,
+    "sem_solucao_rede": 0,
+    "divergencias": 0,
+    "Q": [
+      26,
+      43
+    ],
+    "w17": 9,
+    "S17": 0,
+    "S18": 9
+  },
+  {
+    "p": 127,
+    "pontos": 135,
+    "discriminante": 50,
+    "periodo": 45,
+    "retornos": [
+      45,
+      90,
+      135
+    ],
+    "especiais": 3,
+    "alvos_rede": 132,
+    "pesos_de_alvo": 5940,
+    "ordens_fora_do_subgrupo": {
+      "3": 6,
+      "9": 12,
+      "15": 24,
+      "45": 48
+    },
+    "mesma_ordem_fora_do_subgrupo": 48,
+    "com_solucao_rede": 42,
+    "sem_solucao_rede": 90,
+    "divergencias": 0,
+    "Q": [
+      4,
+      19
+    ],
+    "ordem_Q": 45,
+    "solucao": null
+  }
+]

@@ -1,0 +1,49 @@
+# Reprodução dos experimentos de Kaiyi Zhang
+
+**16 de dezembro de 2026** · [Análise detalhada](analise.md) · [Registros](registros/) · [Revisão de base](https://github.com/kzoacn/math/commit/2497f9b3a12b89fcedf0568245486fd770fc0ed3)
+
+A identidade dos pesos coincidiu com a soma geométrica de pontos para todos os alvos das duas curvas pequenas. Em uma delas, 48 pontos tinham a mesma ordem da base e pertenciam a outros subgrupos. O teste identificou os 48 corretamente.
+
+| Corpo | Ordem da base | Alvos gerais | Com solução | Sem solução | Pesos calculados |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| $\mathbb F_{47}$ | 53 | 50 | 50 | 0 | 2.650 |
+| $\mathbb F_{127}$ | 45 | 132 | 42 | 90 | 5.940 |
+| **Total** | | **182** | **92** | **90** | **8.590** |
+
+Também foram verificados seis casos especiais. O teste calcula os prefixos por soma direta. A avaliação subexponencial completa e a recompilação da prova Lean ficaram fora desta reprodução. Para um corpo primo de 256 bits, a fórmula de tamanho do primeiro algoritmo leva ao ramo de busca direta `finiteScan`. Esse cálculo não mede o tempo de execução.
+
+## Como executar
+
+A partir da raiz do repositório, use Python 3.10 ou posterior. Os testes essenciais usam apenas a biblioteca padrão.
+
+```sh
+python3 experiments/zhang-reproduction/verificar.py --essencial
+```
+
+O comando verifica os quatro arquivos de referência por SHA-256, recalcula os pesos e os parâmetros, confere os manifestos e as importações Lean e executa os sete exemplos de [ec-dlog-lean](../ec-dlog-lean/). Os hashes dos arquivos Lean pressupõem os finais de linha LF do repositório.
+
+Para incluir os sete grupos de [ec-dlog-sqrt12](../ec-dlog-sqrt12/), instale a dependência em um ambiente virtual ativo e execute sem opções.
+
+```sh
+python3 -m pip install -r experiments/ec-dlog-sqrt12/requirements.txt
+python3 experiments/zhang-reproduction/verificar.py
+```
+
+O modo mais completo acrescenta os testes de [campos binários](../binary-dlog/). Requer NumPy e g++ com suporte a C++17. A reprodução usou Linux x86-64, Python 3.12.16, mpmath 1.3.0, NumPy 2.3.5 e g++ 14.2.0.
+
+```sh
+python3 -m pip install numpy==2.3.5
+python3 experiments/zhang-reproduction/verificar.py --com-binarios
+```
+
+Os resultados intermediários são gravados em diretórios temporários. A rotina de matrizes compara os dados com os JSON do projeto e ignora as diferenças nos tempos de execução. Os demais programas de campos binários conferem 17 certificados, 5.214 pares pequenos e 699.135 representantes de órbitas de Frobenius no exemplo de grau 21.
+
+## Arquivos e procedência
+
+- [teste_pesos.py](teste_pesos.py) calcula a rede e os prefixos nas duas curvas fixas. Depois compara cada resposta e cada conjunto de pesos não nulos com a órbita geométrica. [Resultados](registros/pesos.json).
+- [tamanho_tabela.py](tamanho_tabela.py) avalia a desigualdade que determina o ramo de execução usando inteiros exatos. [Resultados](registros/tamanho.json).
+- [conferir_fontes.py](conferir_fontes.py) confere os hashes e reconstrói o grafo local de importações por leitura dos arquivos. [Resultados](registros/fontes.json).
+- [verificar.py](verificar.py) compara os dados recalculados e as saídas dos exemplos originais. Os [quatro hashes](registros/referencias.sha256) identificam os arquivos que coincidiram byte a byte com as saídas da reprodução em Linux.
+- Os registros [check1](registros/check1.txt) e [check2](registros/check2.txt) documentam as verificações originais de arquivos e exemplos. O comando acima não refaz as verificações de todos os documentos dos preprints.
+
+As revisões estudadas foram [ec-dlog-lean-v1](https://github.com/kzoacn/math/tree/da1a0f64cfafdffb6dc58934c458d2684a0ea0b2), [ec-dlog-sqrt12-v1](https://github.com/kzoacn/math/tree/90fe9f2b74a83b6138af0063688356711ea81b78) e [binary-dlog-v1.3](https://github.com/kzoacn/math/tree/168dc1e3b353c9ebf66f97795c73689e6b26868b). Os arquivos usados nos testes foram conferidos com a revisão de base. Os scripts do autor são executados em suas pastas originais, sem alterações.

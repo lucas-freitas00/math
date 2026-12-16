@@ -1,0 +1,4 @@
+Checked 22 files against preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/SHA256SUMS.txt
+Checked 28 files against scripts/ec-dlog-sqrt12/sources.sha256
+Stored Lean reports match their source hashes and counts. Use check-lean to recompile.
+All seven groups of finite checks match the recorded transcript.

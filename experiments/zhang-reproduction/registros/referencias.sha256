@@ -1,0 +1,4 @@
+eccee28e579e40fd807b482b02d08fcf8b6917a25fe6a9eb08aebd45c274eadc  experiments/ec-dlog-lean/expected.txt
+18566991512e67d5c81d403088499bfb044d8c367f11449d40c0371ddfd02d09  experiments/ec-dlog-sqrt12/finite-tests.txt
+31382fad277d4da0b1563a714434d4f3758a7d16f687c2f788adda21fb9b362b  experiments/binary-dlog/reference/checks.json
+12a35a798de43fd8c9f46e611bce2a63948aba5b300b4817d9dd5d6c6c9d4f47  experiments/binary-dlog/tests/two_example_results.json

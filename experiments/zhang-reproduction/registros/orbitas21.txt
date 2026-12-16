@@ -1,0 +1,5 @@
+verified grid logs [1, 123456, 654321, 42, 2026, 1900001, 62599, 1471, 2, 3, 7, 337, 542354, 268102, 1270940, 827664]
+ordered pairs 213 solvable, 43 outside
+synthetic tables verified 512
+all projected classes verified twice 16513
+Frobenius orbit check {'singletons': 127, 'triples': 699008, 'representatives': 699135, 'covered': 2097151, 'arbitrary_canonical': 699135, 'minimum_canonical': 699135}

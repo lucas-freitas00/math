@@ -1,0 +1,13 @@
+system 0 character 0 unit minor 2146 of 2147 columns (2.74s)
+system 0 character 1 unit minor 2071 of 2071 columns (3.14s)
+system 0 character 2 unit minor 2071 of 2071 columns (3.52s)
+system 0 character 3 unit minor 2071 of 2071 columns (3.90s)
+system 1 character 0 unit minor 2146 of 2147 columns (4.31s)
+system 1 character 1 unit minor 2071 of 2071 columns (4.84s)
+system 1 character 2 unit minor 2071 of 2071 columns (5.23s)
+system 1 character 3 unit minor 2071 of 2071 columns (5.62s)
+system 0 verified 1264716 equations, 30664 with repeated points, 8208 tangent
+system 1 verified 1264716 equations, 30664 with repeated points, 8208 tangent
+independently checked 75 source labels
+P (128, 962490) Frobenius increment [58, 112]
+normalized (d_O,d_Z) (938, 1) label0 7823
