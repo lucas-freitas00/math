@@ -1,0 +1,22 @@
+A2-C  n  pares  livre  maior_polo_dos_ramos
+      2      1      1                     1
+      3      3      2                     2
+      4      6      4                     4
+      5     10      6                     6
+      6     15      9                     9
+      7     21     12                    12
+      8     28     16                    16
+A2-E  contato_max=1  produtos=4096  erros_corte_positivo=2120  falsos_polos=1396
+A2-E  contato_max=2  produtos=4096  erros_corte_positivo=2152  falsos_polos=1141
+A2-E  triângulo  livre=0  corte_positivo=1
+A2-E  flexão  livre=0  corte_assinado=1
+A2-R  n=2  grafos=2  polo_m=2  teto_insuficiente=0
+A2-R  n=3  grafos=8  polo_m=7  teto_insuficiente=3
+A2-R  ciclo=3  livre=2  polo_em_u=3  teto_em_t=2
+A2-R  n=4  grafos=64  polo_m=41  teto_insuficiente=53
+A2-R  ciclo=4  livre=4  polo_em_u=4  teto_em_t=2
+A2-R  n=5  grafos=1024  polo_m=366  teto_insuficiente=1003
+A2-R  ciclo=5  livre=4  polo_em_u=5  teto_em_t=3
+A2-R  ciclo=6  livre=6  polo_em_u=6  teto_em_t=3
+A2-R  ciclo=7  livre=6  polo_em_u=7  teto_em_t=4
+A2-R  ciclo=8  livre=8  polo_em_u=8  teto_em_t=4

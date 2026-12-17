@@ -1,0 +1,14 @@
+A2 → A1 | pares e índices, multiplicidades, aumentos 14144 10724 104
+A2 → A1 | conexos, bipartidos 27475 3249
+A1 → A2 | 9 fatores | termos decisivos em Z e F101 | -1818 → 0 | 729081 → 63 | polo=7
+A4 → A3 | p=5 planos=12 duas fases=12
+A4 → A3 | p=7 planos=16 duas fases=0
+A4 → A3 | p=11 planos=24 duas fases=0
+A4 → A3 | p=13 planos=28 duas fases=12
+A4 → A3 | p=17 planos=36 duas fases=12
+A4 → A3 | p=19 planos=40 duas fases=0
+A4 → A3 | p=23 planos=48 duas fases=0
+A4 → A3 | p=29 planos=60 duas fases=12
+A3 → A4 | primeiro desvio (0 = nenhum) [(0, 13941), (1, 78086), (2, 9716), (3, 1412), (4, 1904)]
+A5 → A6 | F5 | zeros, interseção e resto (1, 2, 3, 4) (128, 128, 0, 0)
+A5 → A6 | F5 | zeros, interseção e resto (0, 1, 2, 3) (96, 80, 16, 96)

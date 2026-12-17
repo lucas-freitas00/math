@@ -1,0 +1,3 @@
+'Seletor.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seletor.criterio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seletor.todos' depends on axioms: [propext, Classical.choice, Quot.sound]

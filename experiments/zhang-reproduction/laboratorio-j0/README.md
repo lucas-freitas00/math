@@ -1,5 +1,7 @@
 # Laboratório de curvas pequenas com j = 0
 
+**[Etapa 16 sobre interpolação e custo total](etapa16/README.md)** · Em Lean, provamos quando uma avaliação extra elimina a ambiguidade em qualquer dimensão positiva. Para a projeção da etapa 13, com geração integral e pelo menos $K+1$ nós, a razão de produtos fica abaixo de 2. As duas implementações do BIP 340 concordaram em 128 decisões.
+
 **[Etapa 15 sobre a auditoria de Kiltz](etapa15/README.md)** · Verificamos em Lean a reindexação das somas e a condição de tamanho da grade. Em 594.198 configurações, apenas a grade reduzida perdeu posto, em 164 casos. A nota separa os custos de reconstrução das hipóteses públicas da secp256k1.
 
 **[Etapa 14 sobre as constantes de tempo](etapa14/README.md)** · O valor $\sqrt{6}$ depende das hipóteses da variante CM. Uma cota auxiliar da simulação em fita cai de $H^5$ para $H^4+H^3$ sem alterar a constante principal. Um controle separado isolou dois erros em uma rotina experimental do verificador v2.

@@ -1,0 +1,8 @@
+A3-C | l=5 | 4 subespaços | 2500 colunas residuais × 3 anéis
+A3-C | controle com raiz trivial em F11 | 2440 falsos positivos
+A3-E | l=5 | 2500 pares (s,v) | 180 coerentes | 400 passam só na origem
+A3-E | l=7 | 14406 pares (s,v) | 546 coerentes | 1764 passam só na origem
+A3-R | l=5 | c=2 | planos=12 × 2 bases | 25 de 625 diagonais por plano
+A3-R | l=7 | c=1 | planos=16 × 2 bases | 7 de 2401 diagonais por plano
+A3-R | l=13 | c=1 | planos=1 × 2 bases | 13 de 28561 diagonais por plano
+A3-R | l=13 | c=2 | planos=1 × 2 bases | 169 de 28561 diagonais por plano

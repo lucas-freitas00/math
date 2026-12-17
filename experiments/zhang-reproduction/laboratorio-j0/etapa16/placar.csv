@@ -1,0 +1,19 @@
+id,veredito,previsao,verificacao,contraprova,desempenho,lean,novidade,total,resultado,enunciado_refutado
+A1-C,papel,5,10,20,0,0,0,35,Polo fixo com excesso ímpar,O polo fixo persiste se as constantes coincidirem
+A1-E,papel,5,10,20,0,0,0,35,Queda parcial dada pela recorrência,A regra de múltiplos dispensa constantes não nulas
+A1-R,papel,5,10,20,0,0,0,35,Bipartição caracteriza igualdade universal sob positividade,Basta bipartição sobre todo corpo de característica ímpar
+A2-C,papel,5,10,20,0,0,0,35,Ordem 16 para o completo de oito vértices,A soma das ordens por par é sempre exata
+A2-E,papel,5,10,20,0,0,0,35,Corte assinado prevê os 8192 casos,Pode-se remover todos os pesos negativos antes do corte
+A2-R,papel,5,10,20,0,0,0,35,Critério para atingir o número de arestas,O teto dos polos nos ramos dá sempre a ordem livre
+A3-C,papel,5,10,20,0,0,0,35,Projetor de posto um estável por mudança de base,Basta exigir que a potência de ordem l da raiz seja um
+A3-E,papel,5,10,20,0,0,0,35,Termo misto e quadrático são necessários,Verificar o vetor inicial garante a igualdade na reta
+A3-R,papel,5,10,20,0,0,0,35,Uma escolha livre por componente no plano autodual,Usar as quatro coordenadas força uma fase comum
+A4-C,papel,5,10,20,0,0,0,35,Saturação caracteriza a independência,Reduzir o sistema antes de resolver preserva a independência
+A4-E,papel,5,10,20,0,0,0,35,Contagem dos geradores e dos levantamentos,Gerar cada fator basta para gerar o produto
+A4-R,papel,5,10,20,0,0,0,35,Critério de traço com recorrências em Lean,Passar no seletor em todo grau certifica raiz sobre qualquer anel
+A5-C,refutada,5,10,20,0,0,0,35,Uma exceção exata a 5 por cento,Manter 5 por cento da geração exclui 10 vezes nas 66 linhas
+A5-E,medicao,5,10,0,0,0,0,15,Redução de 256 vezes no temporário sem 10 vezes no processo,
+A5-R,refutada,5,10,0,0,0,0,15,Tempo abaixo do critério nas duas séries de duas threads,
+A6-C,lean,5,10,20,0,50,0,85,Unicidade abaixo do limiar de exclusões,A unicidade vale também com tantas exclusões quanto o limiar
+A6-E,lean,5,10,20,0,50,0,85,Basta uma amostra excluída na igualdade dos graus,Uma amostra sempre basta se a soma dos graus superar o lado
+A6-R,lean,5,10,20,0,50,0,85,Extremalidade equivale a erro invisível na fronteira,Uma máscara extremal sempre admite erro mesmo abaixo da fronteira

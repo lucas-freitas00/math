@@ -1,0 +1,3 @@
+32 chaves efêmeras distintas, 8 tamanhos de mensagem, 128 decisões por implementação
+32 aceitas, 32 mensagens alteradas, 32 assinaturas alteradas e 32 chaves trocadas rejeitadas
+Divergências entre libsecp256k1 e a referência BIP 340 = 0

@@ -584,3 +584,12 @@ etapa15-sanitizar: etapa15-dados
 etapa15-fontes: | $(OUT15)
 	$(PY) $(SRC15)/conferir.py "$(FONTES15)" > $(OUT15)/fontes.txt
 	cmp $(REG15)/fontes.txt $(OUT15)/fontes.txt
+
+# Etapa 16. Auditoria algébrica, provas em Lean e medições sintéticas.
+FONTES16 ?= $(FONTES15)
+.PHONY: etapa16 etapa16-bitcoin
+etapa16:
+	cd etapa16 && sh conferir.sh
+
+etapa16-bitcoin:
+	sh etapa16/bitcoin/verificar.sh "$(SECP256K1)" "$(FONTES16)"

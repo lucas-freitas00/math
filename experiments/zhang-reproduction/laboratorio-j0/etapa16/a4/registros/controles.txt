@@ -1,0 +1,36 @@
+C modulo linhas avaliacoes linhas_com_perda avaliacoes_perdidas
+C 4 48 768 8 16
+C 8 48 3072 8 32
+C 9 48 3888 8 48
+E primo grau fatores modulo tuplas bases previstas so_locais
+E 2 1 1 2 2 2 2 0
+E 2 1 1 4 4 4 4 0
+E 2 1 2 2 4 2 2 2
+E 2 1 2 4 16 8 8 8
+E 2 1 3 2 8 0 0 8
+E 2 2 1 2 4 2 2 0
+E 2 2 1 4 16 8 8 0
+E 2 2 2 2 16 0 0 4
+E 2 2 2 4 256 0 0 64
+E 3 1 1 3 3 3 3 0
+E 3 1 1 9 9 9 9 0
+E 3 1 2 3 9 6 6 3
+E 3 1 2 9 81 54 54 27
+E 3 1 3 3 27 6 6 21
+E 3 1 4 3 81 0 0 81
+E 3 2 1 3 9 6 6 0
+E 3 2 1 9 81 54 54 0
+E 3 2 2 3 81 24 24 12
+E 3 2 2 9 6561 1944 1944 972
+E 3 2 3 3 729 48 48 168
+E 3 2 4 3 6561 0 0 1296
+R modulo grau pares raizes falsos falsos_derivada_nao_nula falsos_unidade exigem_ultimo_com_unidade
+R 4 2 64 16 8 8 0 8
+R 4 3 256 64 0 0 0 0
+R 4 4 1024 256 80 56 0 96
+R 8 2 512 64 32 32 0 32
+R 8 3 4096 512 0 0 0 0
+R 8 4 32768 4096 1280 1280 0 1536
+R 9 2 729 81 0 0 0 0
+R 9 3 6561 729 162 162 0 324
+R 9 4 59049 6561 0 0 0 0

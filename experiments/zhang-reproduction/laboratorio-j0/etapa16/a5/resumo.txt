@@ -1,0 +1,9 @@
+equipe_maxima=2
+direta_sobre_histograma_128=31.2307
+leis,ensaio,controle_modal,vezes,mediana_tempo,mediana_alocados,mediana_pico,tempo10,alocados10,pico10,juntos10,tempo100,alocados100,pico100,juntos100
+1,E,quadro,10,1.1210,1.9922,1.1614,0,0,0,0,0,0,0,0
+1,R,consulta,10,0.9755,0.9848,0.9967,0,0,0,0,0,0,0,0
+16,E,quadro,10,0.9875,2.9753,1.4160,0,0,0,0,0,0,0,0
+16,R,consulta,10,2.4919,1.0000,1.0000,0,0,0,0,0,0,0,0
+128,E,quadro,10,0.9894,2.9653,1.4153,0,0,0,0,0,0,0,0
+128,R,consulta,10,8.7976,1.0000,1.0000,1,0,0,0,0,0,0,0

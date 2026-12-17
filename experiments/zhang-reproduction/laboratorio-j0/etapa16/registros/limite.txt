@@ -1,0 +1,4 @@
+'Limite.superior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Limite.testemunha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Limite.dois' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Limite.dez' depends on axioms: [propext, Classical.choice, Quot.sound]

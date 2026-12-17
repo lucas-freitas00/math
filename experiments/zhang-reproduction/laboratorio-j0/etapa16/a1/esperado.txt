@@ -1,0 +1,4 @@
+A1-C 4896 ímpares
+A1-E quedas sem=3504 parcial=864 total=528 regra=2640 aumentos=72
+A1-R simples=771 repetidos=8 bipartidos=226 não_bipartidos=553 não_bipartidos_com_igualdade_variada=271
+Fora das hipóteses C polo=0, E quedas D3=1 D9=4, R ordem=2
