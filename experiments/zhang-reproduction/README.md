@@ -1,5 +1,7 @@
 # Reprodução dos experimentos de Kaiyi Zhang
 
+**[Etapa 17 sobre a necessidade de uma amostra extra](laboratorio-j0/etapa17/README.md)** · Dois fatores independentes impedem a ambiguidade na fronteira. Em 300 fibras sintéticas, a soma com multiplicidades coincidiu com o traço nas 7.200 verificações.
+
 **[Etapa 16 sobre interpolação e custo total](laboratorio-j0/etapa16/README.md)** · Em Lean, provamos quando uma avaliação extra elimina a ambiguidade em qualquer dimensão positiva. Para a projeção da etapa 13, com geração integral e pelo menos $K+1$ nós, a razão de produtos fica abaixo de 2. As duas implementações do BIP 340 concordaram em 128 decisões.
 
 **[Etapa 15 sobre a auditoria de Kiltz](laboratorio-j0/etapa15/README.md)** · Verificamos em Lean a reindexação das somas e a condição de tamanho da grade. Em 594.198 configurações, apenas a grade reduzida perdeu posto, em 164 casos. A nota separa os custos de reconstrução das hipóteses públicas da secp256k1.

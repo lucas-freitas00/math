@@ -593,3 +593,12 @@ etapa16:
 
 etapa16-bitcoin:
 	sh etapa16/bitcoin/verificar.sh "$(SECP256K1)" "$(FONTES16)"
+
+# Etapa 17. Interpolação e multiplicidades em cortes de Segre.
+NODE ?= node
+.PHONY: etapa17
+etapa17: | $(OUT)
+	mkdir -p $(OUT)/etapa17
+	$(NODE) etapa17/conferir.cjs > $(OUT)/etapa17/ensaio.txt
+	cmp etapa17/registros/ensaio.txt $(OUT)/etapa17/ensaio.txt
+	cat $(OUT)/etapa17/ensaio.txt

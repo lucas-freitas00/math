@@ -1,0 +1,31 @@
+XY p S r classes minimo_visivel produtos_invisiveis
+XY 3 0,1,2 3 13 2 0
+XY 3 0,1,2 4 364 0 4
+XY 5 1,2,3 3 31 6 0
+XY 5 1,2,3 4 3906 3 0
+XY 5 1,2,3 5 2441406 0 6
+XY 5 0,1,2,3,4 5 2441406 4 0
+G p S matrizes_invertiveis classes minimo_visivel
+G 3 0,1,2 48 121 30
+G 5 0,1,2 50 781 30
+G 5 1,2,3 60 781 39
+controles pontos suaves 2 resto em 0 -192
+posto b p S observado colunas
+posto 2 2 0,1 5 5
+posto 2 3 0,1,2 15 15
+posto 2 5 1,2,3 15 15
+posto 2 5 1,2,3,4 35 35
+posto 2 5 0,1,2,3,4 70 70
+posto 2 7 1,2,3,4,5 70 70
+posto 3 2 0,1 10 10
+posto 3 3 0,1,2 55 55
+posto 3 5 1,2,3 55 55
+posto 4 2 0,1 17 17
+Segre p fibras repetidas soma_distinta_falhou traco_nulo comparacoes
+Segre 2 5 5 5 5 120
+Segre 3 15 15 12 9 360
+Segre 5 70 65 45 0 1680
+Segre 7 210 175 175 0 5040
+t=0 pontos 12 traco 90 distinta 45
+deformacao 101 nao_cindidas 50 repetidas 3
+arcos_reais 15624 ordem_do_polo_complexo 1
