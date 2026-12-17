@@ -1,0 +1,10 @@
+T/P máximo 203809/102532 1.98775992 em (32, 33, 1024) atingem 10x 0
+T/C máximo 2953/1417 2.08398024 em (16, 17, 256) atingem 10x 0
+P/C máximo 2020/1801 1.12159911 em (8, 9, 64) atingem 10x 0
+T/A máximo 12589/256 49.17578125 em (256, 257, 1) atingem 10x 7
+lote 192 387 1024 231235463 155025226 154554247 152967168 P-C 470979 economia adicional máxima 0.303808%
+Pentágono em inteiros, suporte 10 de 32, produto identicamente nulo na grade
+Conferido 2 2 redutíveis 90 perdas irredutíveis 0
+Conferido 2 3 redutíveis 265 perdas irredutíveis 113
+Conferido 3 2 redutíveis 330 perdas irredutíveis 0
+Conferido 3 3 redutíveis 1780 perdas irredutíveis 0

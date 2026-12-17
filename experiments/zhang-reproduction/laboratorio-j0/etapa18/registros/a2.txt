@@ -1,0 +1,8 @@
+OK 11 nós, ordem conhecida 0, traço (3, 7)
+OK 10 nós, ordem conhecida 1, traço (3, 7)
+CONTROLE 4 nós, traço (129694800, -22425850)
+CONTROLES bases até 1 (3, -3), produto até 2 (3, 0), polo (7, 12) → (7, 0)
+OK fibra dupla, primeiro valor −32ε, traço (2, 4), ponto simples (1, 2)
+CONTROLE h e zero coincidem em 1…9, coeficientes de h em 2 e 3 (1026576, -1172700)
+OK 7! h é a diferença de duas somas de 16 produtos com pesos inteiros positivos
+OK 80 casos com expoentes de -2 a 2 e ordens de 1 a 4

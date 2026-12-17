@@ -1,0 +1,3 @@
+arvores=252 divergencias_nos_independentes=144
+grades_F5=15624 igualdades_com_dois_fatores=17
+familias_inteiras_com_igualdade=84

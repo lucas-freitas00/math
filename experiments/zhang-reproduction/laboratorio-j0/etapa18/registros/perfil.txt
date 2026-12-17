@@ -1,0 +1,11 @@
+'Perfil.soma' depends on axioms: [propext, Quot.sound]
+'Perfil.multiplo' depends on axioms: [propext]
+'Perfil.mais' depends on axioms: [propext, Quot.sound]
+'Perfil.menor_teto' does not depend on any axioms
+'Perfil.equivalencia' depends on axioms: [propext, Quot.sound]
+'Perfil.composicao' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perfil.binario' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perfil.mesmo_perfil' depends on axioms: [propext, Quot.sound]
+'Perfil.teto_comum' depends on axioms: [propext, Quot.sound]
+'Perfil.piso_comum' depends on axioms: [propext, Quot.sound]
+'Perfil.sem_dez' depends on axioms: [propext, Classical.choice, Quot.sound]

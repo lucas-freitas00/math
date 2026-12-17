@@ -1,0 +1,8 @@
+F_2: 32 pontos, H != 0 em 6, U != 0 em 16, HU != 0 em 0.
+Suportes de H: 10 pares presentes, nenhuma variável comum.
+b = 2: 4 suportes aumentados, sempre uma única permutação.
+b = 3: 36 suportes aumentados, sempre uma única permutação.
+b = 4: 288 suportes aumentados, sempre uma única permutação.
+b = 5: 2400 suportes aumentados, sempre uma única permutação.
+b = 6: 21600 suportes aumentados, sempre uma única permutação.
+b = 7: 211680 suportes aumentados, sempre uma única permutação.

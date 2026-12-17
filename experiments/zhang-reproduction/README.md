@@ -1,5 +1,7 @@
 # Reprodução dos experimentos de Kaiyi Zhang
 
+**[Relatório das 18 rodadas](RELATORIO_FINAL.md)** · [Etapa 18](laboratorio-j0/etapa18/README.md) · Limites de tempo e memória, prova de unicidade e um contraexemplo em grades de dois valores.
+
 **[Etapa 17 sobre a necessidade de uma amostra extra](laboratorio-j0/etapa17/README.md)** · Dois fatores independentes impedem a ambiguidade na fronteira. Em 300 fibras sintéticas, a soma com multiplicidades coincidiu com o traço nas 7.200 verificações.
 
 **[Etapa 16 sobre interpolação e custo total](laboratorio-j0/etapa16/README.md)** · Em Lean, provamos quando uma avaliação extra elimina a ambiguidade em qualquer dimensão positiva. Para a projeção da etapa 13, com geração integral e pelo menos $K+1$ nós, a razão de produtos fica abaixo de 2. As duas implementações do BIP 340 concordaram em 128 decisões.

@@ -602,3 +602,7 @@ etapa17: | $(OUT)
 	$(NODE) etapa17/conferir.cjs > $(OUT)/etapa17/ensaio.txt
 	cmp etapa17/registros/ensaio.txt $(OUT)/etapa17/ensaio.txt
 	cat $(OUT)/etapa17/ensaio.txt
+
+.PHONY: etapa18
+etapa18:
+	cd etapa18 && sh verificar.sh

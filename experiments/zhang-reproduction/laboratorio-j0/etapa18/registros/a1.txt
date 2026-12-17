@@ -1,0 +1,5 @@
+OK  H=t, graus 0 a 2 por duas vias [17 28 39]
+OK  (14.1) módulo t^6. O produto dos representantes vale 0 em t=1.
+OK  Em (1,t), só o primeiro ramo admite inversão em séries de potências.
+OK  Com polo externo, o coeficiente exato é 1 e o truncado é 0.
+OK  Multiplicar por H=t apaga a diferença t² módulo t³.
