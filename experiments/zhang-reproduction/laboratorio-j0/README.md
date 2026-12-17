@@ -1,5 +1,7 @@
 # Laboratório de curvas pequenas com j = 0
 
+**[Etapa 15 sobre a auditoria de Kiltz](etapa15/README.md)** · Verificamos em Lean a reindexação das somas e a condição de tamanho da grade. Em 594.198 configurações, apenas a grade reduzida perdeu posto, em 164 casos. A nota separa os custos de reconstrução das hipóteses públicas da secp256k1.
+
 **[Etapa 14 sobre as constantes de tempo](etapa14/README.md)** · O valor $\sqrt{6}$ depende das hipóteses da variante CM. Uma cota auxiliar da simulação em fita cai de $H^5$ para $H^4+H^3$ sem alterar a constante principal. Um controle separado isolou dois erros em uma rotina experimental do verificador v2.
 
 **[Etapa 13 sobre o custo global](etapa13/README.md)** · A projeção preserva a cota publicada de $L_q[1/2,\sqrt{12}]$. No maior lote cronometrado, com amostras geradas por Horner, a projeção economizou de 12,8% a 14,3% do tempo total do ensaio sintético. O limite de um terço para a economia de produtos tem uma hipótese sobre o número de nós, verificada em Lean.

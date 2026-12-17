@@ -1,0 +1,26 @@
+'Composicao.modulo' depends on axioms: [propext, Quot.sound]
+'Composicao.ida' depends on axioms: [propext, Quot.sound]
+'Composicao.volta' depends on axioms: [propext, Quot.sound]
+'Composicao.permuta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composicao.soma_dobro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composicao.duas_somas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composicao.expoentes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composicao.preserva' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composicao.escalas' does not depend on any axioms
+'Composicao.divisao' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composicao.duas_divisoes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composicao.falta_um' depends on axioms: [propext, Quot.sound]
+'Grade.constante' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.soma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.horner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.cobertura' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.estender' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.exclusao' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.igualdade' depends on axioms: [propext, Quot.sound]
+'Custos15.parametros' does not depend on any axioms
+'Custos15.produto' depends on axioms: [propext, Quot.sound]
+'Custos15.piso' depends on axioms: [propext, Quot.sound]
+'Custos15.menores' does not depend on any axioms
+'Custos15.parcela' does not depend on any axioms
+'Custos15.agenda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Custos15.minimo' depends on axioms: [propext, Classical.choice, Quot.sound]

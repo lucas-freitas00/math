@@ -1,0 +1,10 @@
+p d lado formas zeros_maximos deficientes
+5 2 4 3906 18 18
+7 2 4 19608 16 16
+7 3 5 19608 20 20
+7 4 6 19608 45 45
+11 2 4 177156 14 14
+11 3 5 177156 20 20
+11 4 6 177156 31 31
+lado=d+2: 164/594198 com núcleo não trivial
+lado=d+3: 0/594198 com núcleo não trivial

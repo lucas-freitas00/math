@@ -1,0 +1,8 @@
+p e ordem primos distintos, ambos com 256 bits. Certificados: 80
+n a ceil(log2 n) d g B Y: 259 17 9 11 2 65537 4295098369
+Parcela sem D_*: 2^108 < Y^2 n^(d/2) < 2^109
+delta Jmax m_min: 6144 24808 9090300805683707905
+Piso para o número de marcações: 4031 bits, 1214 dígitos
+Ordens dos menores: 16777216 5171105628160000000000000000
+Entradas de um menor denso de ordem maior: 26740333417588028184985600000000000000000000000000000000
+Combinações de precisão e representantes em Z: 20600

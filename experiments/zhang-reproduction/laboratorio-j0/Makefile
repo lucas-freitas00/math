@@ -546,3 +546,41 @@ etapa14-controle: | $(OUT14)
 etapa14-v2: etapa14-controle
 	$(PY) $(SRC14)/controle_v2.py "$(VERIFICADOR14)" > $(OUT14)/v2.txt
 	cmp $(REG14)/v2.txt $(OUT14)/v2.txt
+
+# Etapa 15. Auditoria da v1 de Kiltz com dados algébricos sintéticos.
+SRC15 = etapa15
+OUT15 = $(OUT)/etapa15
+REG15 = $(SRC15)/registros
+GRADE15 = $(OUT15)/grade
+FONTES15 ?= $(OUT15)/fontes
+.PHONY: etapa15 etapa15-lean etapa15-dados etapa15-sanitizar etapa15-fontes
+
+etapa15: etapa15-lean etapa15-dados
+
+$(OUT15): | $(OUT)
+	mkdir -p $@
+
+$(GRADE15): $(SRC15)/grade.cpp | $(OUT15)
+	$(CXX) $(CXXFLAGS) $(FLAGS) $< -o $@
+
+etapa15-lean: | $(OUT15)
+	(cd lean && for f in Composicao Grade Custos; do lean -j2 -DwarningAsError=true ../$(SRC15)/$$f.lean || exit 1; done) > $(OUT15)/lean.txt
+	cmp $(REG15)/lean.txt $(OUT15)/lean.txt
+	! grep -E 'sorryAx|ofReduceBool|implementedBy' $(OUT15)/lean.txt
+
+etapa15-dados: $(GRADE15)
+	$(GRADE15) > $(OUT15)/grade.csv
+	OMP_NUM_THREADS=1 $(GRADE15) > $(OUT15)/serial.csv
+	cmp $(OUT15)/grade.csv $(OUT15)/serial.csv
+	$(PY) $(SRC15)/grade.py $(OUT15)/grade.csv > $(OUT15)/divisibilidade.txt
+	$(PY) $(SRC15)/conferir.py > $(OUT15)/cotas.txt
+	for f in grade.csv divisibilidade.txt cotas.txt; do cmp $(REG15)/$$f $(OUT15)/$$f || exit 1; done
+
+etapa15-sanitizar: etapa15-dados
+	$(CXX) $(SAN) -fno-pie -no-pie $(FLAGS) $(SRC15)/grade.cpp -o $(OUT15)/grade-san
+	ASAN_OPTIONS=detect_leaks=0 $(OUT15)/grade-san > $(OUT15)/san.csv
+	cmp $(OUT15)/grade.csv $(OUT15)/san.csv
+
+etapa15-fontes: | $(OUT15)
+	$(PY) $(SRC15)/conferir.py "$(FONTES15)" > $(OUT15)/fontes.txt
+	cmp $(REG15)/fontes.txt $(OUT15)/fontes.txt
